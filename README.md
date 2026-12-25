@@ -2,7 +2,7 @@
 
 **Vega Streams** (`v2.0.0`, manifest ID `org.vega.stremio.addon`) is a standalone, strictly SFW, self-hosted Stremio add-on built on Node.js 24 LTS, strict TypeScript, and Fastify 5. It exposes a signed configuration web UI, stream and subtitle endpoints, Prometheus metrics, persistent provider health tracking, and a token-gated media proxy.
 
-> **Current release status:** Runtime, security controls, QuickJS-WASM sandbox (unit-tested, no untrusted adapters wired yet), configuration web UI, CI workflow, docs, and provider audit ledger are complete and verified offline. **Four reviewed native providers** are registered in [`src/providers/registry.ts`](src/providers/registry.ts): `native.internet-archive`, `native.nasa-images`, `native.vixsrc`, and `native.rgshows` (all mock contract-tested; run `npm run health:live` to verify live reachability from your deployment region). `config/federation.json` intentionally keeps `targets: []`. `/readyz` returns HTTP `200`.
+> **Current release status:** Runtime, security controls, QuickJS-WASM sandbox & provider adapter (verified with 29 tests, no untrusted bundles vendored yet), configuration web UI, CI workflow, docs, and provider audit ledger are complete. **Five reviewed native providers** are registered in [`src/providers/registry.ts`](src/providers/registry.ts): `native.internet-archive`, `native.nasa-images`, `native.vixsrc`, `native.rgshows`, and `native.ms-dahmermovies`. `config/federation.json` intentionally keeps `targets: []`. `/readyz` returns HTTP `200`.
 
 ---
 
@@ -198,17 +198,17 @@ docker compose logs -f
 
 Coverage is tracked truthfully in [`config/provider-ledger.json`](config/provider-ledger.json) and rendered into [`docs/PROVIDER_COVERAGE.md`](docs/PROVIDER_COVERAGE.md) (regenerated with `npm run ledger:generate`).
 
-Snapshot from `config/provider-ledger.json` (`updatedAt: 2026-12-25`, **137 audited entries**, **3 integrated rows / 4 native providers**):
+Snapshot from `config/provider-ledger.json` (`updatedAt: 2026-12-25`, **137 audited entries**, **4 integrated rows / 5 native providers**):
 
 | Status | Count | Meaning |
 | --- | ---: | --- |
-| `integrated-native` | 3 | `native.internet-archive`, `native.nasa-images`, and MIT `webstreamr/webstreamr` (`native.vixsrc`, `native.rgshows`) — mock contract-tested; run `npm run health:live` to verify live reachability. |
+| `integrated-native` | 4 | `native.internet-archive`, `native.nasa-images`, MIT `webstreamr/webstreamr` (`native.vixsrc`, `native.rgshows`), and GPL-3.0-only `sagarchaulagai/multiscraper` (`native.ms-dahmermovies`). |
 | `excluded-no-license` | 32 | Missing license file or incompatible terms; not copied. |
 | `excluded-compiled-runtime` | 26 | Requires Android/CloudStream/Aniyomi compiled binaries (`.cs3`/APK); out of JS scope. |
 | `excluded-out-of-scope` | 25 | Apps, templates, directories, or non-JS/non-provider repos. |
-| `excluded-unverified` | 16 | Candidates awaiting integration, adapter work, SFW review, or live testing. |
+| `excluded-unverified` | 15 | Candidates awaiting adapter work, SFW review, or live testing. |
 | `excluded-adult` | 14 | Contains adult/NSFW/hentai/erotica entries; strictly quarantined. |
-| `excluded-credentials` | 10 | Embeds hardcoded keys/tokens or requires private/auth credentials. |
+| `excluded-credentials` | 10 | Embeds hardcoded keys/tokens, requires private/auth credentials, or calls Node `fs`/`path`. |
 | `excluded-unavailable` | 5 | 404, deprecated, tombstoned, or legacy non-runnable fork. |
 | `excluded-obfuscated` | 5 | Obfuscated/packed bundles; not auditable or safe to integrate. |
 | `excluded-unmoderated` | 1 | Unmoderated torrent/debrid/usenet indexers; excluded by default policy. |

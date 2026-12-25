@@ -1,5 +1,6 @@
 import type { Provider } from '../types.js';
 import { officialProviders } from './native/f_official.js';
+import { multiscraperProviders } from './native/multiscraper.js';
 import { webstreamrProviders } from './native/webstreamr.js';
 
 /**
@@ -7,5 +8,5 @@ import { webstreamrProviders } from './native/webstreamr.js';
  * Keep this explicit: no filesystem scan or automatic download of executable providers.
  */
 export function loadProviders(): Provider[] {
-  return [...officialProviders, ...webstreamrProviders];
+  return [...officialProviders, ...webstreamrProviders, ...multiscraperProviders];
 }

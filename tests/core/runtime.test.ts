@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SafeHttpClient } from '../../src/core/http.js';
 import type { MetadataService } from '../../src/core/metadata.js';
 import { ProviderRuntime } from '../../src/core/runtime.js';
-import type { ProviderDescriptor } from '../../src/types.js';
+import type { ProviderContext, ProviderDescriptor } from '../../src/types.js';
 import {
   deferred,
   makeAppConfig,
@@ -365,6 +365,57 @@ describe('ProviderRuntime health checks and close()', () => {
     expect(peak).toBeGreaterThanOrEqual(2);
     expect(runtime.health.get('p0')?.state).toBe('disabled');
     expect(runtime.health.get('p1')?.state).toBe('healthy');
+  });
+
+  it('resolves metadata including tmdbId in checkProvider when probe has imdbId and falls back on error', async () => {
+    const resolveSpy = vi.fn(async (_ctx: ProviderContext) => [makeStream({ url: 'https://cdn.example.com/tmdb/master.m3u8' })]);
+    const provider = makeProvider('tmdb-provider', resolveSpy, {
+      probeTitles: [{ title: 'Inception', year: 2010, imdbId: 'tt1375666', type: 'movie' }],
+    });
+    const metadata = makeMockMetadata(async () =>
+      makeMetadata({ imdbId: 'tt1375666', tmdbId: '27205', title: 'Inception', year: 2010 }),
+    );
+    const runtime = track(
+      new ProviderRuntime({
+        config: makeAppConfig(),
+        providers: [provider],
+        http: makeMockHttp() as unknown as SafeHttpClient,
+        metadata,
+      }),
+    );
+
+    const record = await runtime.checkProvider('tmdb-provider');
+    expect(record?.state).toBe('healthy');
+    expect(metadata.resolve).toHaveBeenCalledTimes(1);
+    expect(resolveSpy).toHaveBeenCalledTimes(1);
+    const callArg = resolveSpy.mock.calls[0]![0];
+    expect(callArg.request.tmdbId).toBe('27205');
+    expect(callArg.metadata.tmdbId).toBe('27205');
+
+    const fallbackSpy = vi.fn(async (_ctx: ProviderContext) => [makeStream({ url: 'https://cdn.example.com/fallback/master.m3u8' })]);
+    const fallbackProvider = makeProvider('fallback-provider', fallbackSpy, {
+      probeTitles: [{ title: 'Inception', year: 2010, imdbId: 'tt1375666', type: 'movie' }],
+    });
+    const failingMetadata = makeMockMetadata(async () => {
+      throw new Error('cinemeta unavailable');
+    });
+    const fallbackRuntime = track(
+      new ProviderRuntime({
+        config: makeAppConfig(),
+        providers: [fallbackProvider],
+        http: makeMockHttp() as unknown as SafeHttpClient,
+        metadata: failingMetadata,
+      }),
+    );
+
+    const fallbackRecord = await fallbackRuntime.checkProvider('fallback-provider');
+    expect(fallbackRecord?.state).toBe('healthy');
+    expect(failingMetadata.resolve).toHaveBeenCalledTimes(1);
+    expect(fallbackSpy).toHaveBeenCalledTimes(1);
+    const fallbackArg = fallbackSpy.mock.calls[0]![0];
+    expect(fallbackArg.request.title).toBe('Inception');
+    expect(fallbackArg.request.tmdbId).toBeUndefined();
+    expect(fallbackArg.metadata.imdbId).toBe('tt1375666');
   });
 
   it('close() stops timers and closes http client safely without errors', async () => {

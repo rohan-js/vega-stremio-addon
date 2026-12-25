@@ -279,8 +279,22 @@ export class ProviderRuntime {
       const probes = provider.descriptor.probeTitles?.length ? provider.descriptor.probeTitles : [{ title: 'Inception', year: 2010, imdbId: 'tt1375666', type: 'movie' as const }];
       for (const probe of probes) {
         const type = probe.type ?? 'movie';
-        const request: MediaRequest = { type, id: probe.imdbId ?? 'tt1375666', imdbId: probe.imdbId ?? 'tt1375666', title: probe.title, year: probe.year };
-        const metadata: MediaMetadata = { imdbId: request.imdbId, title: probe.title, year: probe.year, type, genres: [], tags: [] };
+        const baseRequest: MediaRequest = { type, id: probe.imdbId ?? 'tt1375666', imdbId: probe.imdbId ?? 'tt1375666', title: probe.title, year: probe.year };
+        let metadata: MediaMetadata = { imdbId: baseRequest.imdbId, title: probe.title, year: probe.year, type, genres: [], tags: [] };
+        if (probe.imdbId) {
+          try {
+            const resolved = await this.metadata.resolve(baseRequest, this.http);
+            metadata = {
+              ...metadata,
+              ...resolved,
+              title: resolved.title || probe.title,
+              year: resolved.year ?? probe.year,
+            };
+          } catch {
+            // Fall back to basic probe metadata if Cinemeta lookup fails.
+          }
+        }
+        const request: MediaRequest = { ...baseRequest, title: metadata.title || baseRequest.title, year: metadata.year, tmdbId: metadata.tmdbId };
         const timeout = providerTimeout(Math.min(this.config.providerStageTimeoutMs, 12_000), AbortSignal.timeout(13_000));
         let streams: ProviderStream[] = [];
         try {

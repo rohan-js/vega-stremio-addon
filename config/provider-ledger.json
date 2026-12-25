@@ -150,13 +150,16 @@
     {
       "repository": "vkrml/multiscraper",
       "ecosystem": "stremio",
-      "license": "GPL-3.0-or-later",
-      "status": "excluded-credentials",
-      "reason": "GPL-3 fork of sagarchaulagai/multiscraper (27 JS scrapers); embeds hardcoded TMDB key and has no tests. Top GPL native-port candidate once key is replaced with env.",
+      "license": "GPL-3.0-only",
+      "status": "integrated-native",
+      "reason": "Ported dahmermovies.js cleanly (GPL-3.0-only, hardcoded TMDB key stripped, pure open-directory regex parser) in src/providers/native/multiscraper.ts. Remaining 26 scrapers excluded: 4 overlap with MIT webstreamr, 8 require cheerio, 14 depend on hardcoded keys/cookies/CAPTCHA/third-party decrypt APIs.",
       "checkedAt": "2026-12-25",
       "sourcePins": {
-        "commit": "85ca4b03"
-      }
+        "commit": "85ca4b032492b721ca6f09c4d6fe18e457c7b976"
+      },
+      "providerIds": [
+        "native.ms-dahmermovies"
+      ]
     },
     {
       "repository": "vkrml/ScarperApi",
@@ -577,8 +580,8 @@
       "repository": "falsisdev/anthology",
       "ecosystem": "nuvio",
       "license": "GPL-3.0-only",
-      "status": "excluded-unverified",
-      "reason": "33 active JS plugins (LICENSE is GPL-3.0-only; package/README claim MIT). Top GPL VOD sandbox/port candidate after excluding live Canlı TV; QuickJS sandbox prototype not yet wired or verified.",
+      "status": "excluded-credentials",
+      "reason": "Audited all 33 VOD bundles @ 935d259c: every bundle calls require(fs)/require(path) via shared helpers (incompatible with QuickJsSandbox), 30/33 embed hardcoded API keys, 7 require cheerio, and live/sports/M3U modules are excluded by policy.",
       "checkedAt": "2026-12-25",
       "sourcePins": {
         "commit": "935d259c12fcaadf2e221e14b98b98173a9432c3"

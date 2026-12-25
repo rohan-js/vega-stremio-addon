@@ -12,6 +12,7 @@
 - **Registered providers in `src/providers/registry.ts`:**
   - `native.internet-archive` and `native.nasa-images` (`src/providers/native/f_official.ts`) — original first-party GPL-3.0-or-later implementations targeting the official public Internet Archive and NASA Images APIs.
   - `native.vixsrc` and `native.rgshows` (`src/providers/native/webstreamr.ts`) — clean native TypeScript ports from [`webstreamr/webstreamr`](https://github.com/webstreamr/webstreamr) (pinned commit `720c9bb651a7a06a62f5f3636099b5cfb7506bcb`), retaining the upstream MIT license notice below.
+  - `native.ms-dahmermovies` (`src/providers/native/multiscraper.ts`) — clean native TypeScript port from [`sagarchaulagai/multiscraper`](https://github.com/sagarchaulagai/multiscraper) (pinned commit `85ca4b032492b721ca6f09c4d6fe18e457c7b976`), `GPL-3.0-only`, with hardcoded TMDB API key stripped.
 
 ## Vendored / Ported Third-Party Provider Notices
 
@@ -21,6 +22,13 @@
 - **Pinned commit:** `720c9bb651a7a06a62f5f3636099b5cfb7506bcb`
 - **Ported paths:** `src/source/VixSrc.ts`, `src/extractor/VixSrc.ts`, `src/source/RgShows.ts`, `src/extractor/RgShows.ts` → [`src/providers/native/webstreamr.ts`](src/providers/native/webstreamr.ts)
 - **License:** MIT — `Copyright (c) 2025 WebStreamr` (full text reproduced in `src/providers/native/webstreamr.ts`). No `Fetcher.ts`, FlareSolverr, disabled TLS verification, or IP-spoofing code was copied.
+
+### `sagarchaulagai/multiscraper` (`GPL-3.0-only`)
+
+- **Upstream repository:** https://github.com/sagarchaulagai/multiscraper
+- **Pinned commit:** `85ca4b032492b721ca6f09c4d6fe18e457c7b976`
+- **Ported paths:** `src/scrapers/dahmermovies.js` → [`src/providers/native/multiscraper.ts`](src/providers/native/multiscraper.ts)
+- **License:** GNU General Public License v3.0 (`GPL-3.0-only`). Hardcoded TMDB API key removed; uses `ctx.metadata` / `ctx.request` directly.
 
 ## Runtime npm Dependencies
 

@@ -4,8 +4,8 @@
 
 - **Updated:** 2026-12-25
 - **Total tracked entries:** 137
-- **Integrated entries:** 3
-- **Non-integrated / excluded entries:** 134
+- **Integrated entries:** 4
+- **Non-integrated / excluded entries:** 133
 
 Counts reflect audited repository/source entries, **not** inflated upstream manifest totals or unverified claims.
 
@@ -13,7 +13,7 @@ Counts reflect audited repository/source entries, **not** inflated upstream mani
 
 | Status | Entries |
 |---|---:|
-| `integrated-native` | 3 |
+| `integrated-native` | 4 |
 | `integrated-sandbox` | 0 |
 | `integrated-federation` | 0 |
 | `degraded-health` | 0 |
@@ -25,7 +25,7 @@ Counts reflect audited repository/source entries, **not** inflated upstream mani
 | `excluded-credentials` | 10 |
 | `excluded-unmoderated` | 1 |
 | `excluded-out-of-scope` | 25 |
-| `excluded-unverified` | 16 |
+| `excluded-unverified` | 15 |
 
 ## Summary by Ecosystem
 
@@ -51,6 +51,7 @@ Counts reflect audited repository/source entries, **not** inflated upstream mani
 |---|---|---|---|---|---|---|
 | https://archive.org/developers/ | `native` | `GPL-3.0-or-later` | `integrated-native` | `native.internet-archive` | — | Registered in src/providers/registry.ts (official public-domain/CC0 API, mock contract-tested; run npm run health:live to verify live reachability in your region). |
 | https://images.nasa.gov | `native` | `GPL-3.0-or-later` | `integrated-native` | `native.nasa-images` | — | Registered in src/providers/registry.ts (official NASA Images API, mock contract-tested; run npm run health:live to verify live reachability in your region). |
+| vkrml/multiscraper | `stremio` | `GPL-3.0-only` | `integrated-native` | `native.ms-dahmermovies` | `commit:85ca4b032492` | Ported dahmermovies.js cleanly (GPL-3.0-only, hardcoded TMDB key stripped, pure open-directory regex parser) in src/providers/native/multiscraper.ts. Remaining 26 scrapers excluded: 4 overlap with MIT webstreamr, 8 require cheerio, 14 depend on hardcoded keys/cookies/CAPTCHA/third-party decrypt APIs. |
 | webstreamr/webstreamr | `stremio` | `MIT` | `integrated-native` | `native.vixsrc`, `native.rgshows` | `commit:720c9bb651a7` | Ported VixSrc and RgShows cleanly under MIT attribution in src/providers/native/webstreamr.ts (no cheerio, no IP spoofing, mock contract-tested; run npm run health:live to verify live reachability). Public endpoint webstreamr.hayd.uk remains deprecated. VidSrc (random IP spoofing/cheerio) and FourKHDHub/HDHub4u (cheerio/multi-hop redirects) are excluded. |
 
 ## All Tracked Entries
@@ -121,6 +122,7 @@ Counts reflect audited repository/source entries, **not** inflated upstream mani
 | ptmy53/nuvio-ptmy53 | `nuvio` | `unlicensed` | `excluded-adult` | — | 2026-12-25 | — | 294-row multi-origin aggregator with no license, live TV entries, opaque multi-origin links, and explicit adult rarefilm Erotik catalog. |
 | aslamktnesla-coder/nuvio-providers | `nuvio` | `GPL-3.0-or-later` | `excluded-credentials` | — | 2026-12-25 | — | GPL-3 fork of michat88/nuvio-providers (identical tip); 25/29 scripts embed 4 distinct API_KEY literals. Candidate only after sanitizing embedded keys. |
 | D3adlyRocket/ShowboxTV | `nuvio` | `unlicensed` | `excluded-credentials` | — | 2026-12-25 | — | No license and fetches private tokens over plaintext HTTP from hardcoded LAN address (192.168.1.x:8080). |
+| falsisdev/anthology | `nuvio` | `GPL-3.0-only` | `excluded-credentials` | — | 2026-12-25 | `commit:935d259c12fc` | Audited all 33 VOD bundles @ 935d259c: every bundle calls require(fs)/require(path) via shared helpers (incompatible with QuickJsSandbox), 30/33 embed hardcoded API keys, 7 require cheerio, and live/sports/M3U modules are excluded by policy. |
 | adrianjael/pluggin-latino | `nuvio` | `unlicensed` | `excluded-no-license` | — | 2026-12-25 | — | No detected license, dormant (2026-05-05), Hermes-specific Promise bundles. |
 | D3adlyRocket/Hindi-Nuvio | `nuvio` | `unlicensed` | `excluded-no-license` | — | 2026-12-25 | — | 14 entries (13 resolve, flixindia 404); readable local JS but no license. |
 | D3adlyRocket/Nuvio-TV | `nuvio` | `unlicensed` | `excluded-no-license` | — | 2026-12-25 | — | 7 readable plugins, all redundant and unlicensed. |
@@ -137,7 +139,6 @@ Counts reflect audited repository/source entries, **not** inflated upstream mani
 | nathanael540/nuvio-fontes-ptbr-plugin | `nuvio` | `GPL-3.0-or-later` | `excluded-unavailable` | — | 2026-12-25 | — | Tombstone repo: sole commit removed all code, providers, manifests and history. |
 | phisher98/phisher-nuvio-providers | `nuvio` | `unknown` | `excluded-unavailable` | — | 2026-12-25 | — | Repository returned HTTP 404. |
 | Abinanthankv/NuvioRepo | `nuvio` | `GPL-3.0-or-later` | `excluded-unverified` | — | 2026-12-25 | — | Archived GPL-3 repo (2026-03-05) with 10 readable esbuild CJS bundles needing Cheerio/axios shims; not integrated. |
-| falsisdev/anthology | `nuvio` | `GPL-3.0-only` | `excluded-unverified` | — | 2026-12-25 | `commit:935d259c12fc` | 33 active JS plugins (LICENSE is GPL-3.0-only; package/README claim MIT). Top GPL VOD sandbox/port candidate after excluding live Canlı TV; QuickJS sandbox prototype not yet wired or verified. |
 | hihihihihiiray/nuvio-plugins | `nuvio` | `GPL-3.0-or-later` | `excluded-unverified` | — | 2026-12-25 | — | Archived GPL-3 repo (2026-09-12) with 18 readable plugins (some Buffer/Cheerio shims needed); not yet integrated or live-verified. |
 | niakw/NiakVIO | `nuvio` | `GPL-3.0-or-later` | `excluded-unverified` | — | 2026-12-25 | — | 40 entries under GPL-3, but README reports 0 providers currently verified repaired end-to-end; Rarefilmm suspect brand requires SFW check. |
 | phisher98/nuvio-providers | `nuvio` | `GPL-3.0-or-later` | `excluded-unverified` | — | 2026-12-25 | — | GPL-3 fork of yoruix/nuvio-providers (last commit 2025-12-31, 25 legacy Node/RN-style plugins); stale and not integrated. |
@@ -177,7 +178,6 @@ Counts reflect audited repository/source entries, **not** inflated upstream mani
 | Gujjugaming2k/SelfStream | `stremio` | `ISC` | `excluded-credentials` | — | 2026-12-25 | — | Fork of piholo/SelfStream (ISC in package.json, no GitHub LICENSE); embeds base64 TMDB key and public Vercel probe returned empty streams. |
 | Gujjugaming2k/Telegram-Stremio | `stremio` | `GPL-3.0-or-later` | `excluded-credentials` | — | 2026-12-25 | — | Python/FastAPI Telegram streaming backend requiring bot credentials and payment operations; sidecar out of JS runtime scope. |
 | Gujjugaming2k/Telegram-Stremio_VFLIXPrime | `stremio` | `GPL-3.0-or-later` | `excluded-credentials` | — | 2026-12-25 | — | Python/FastAPI Telegram streaming backend requiring bot credentials and payment operations. |
-| vkrml/multiscraper | `stremio` | `GPL-3.0-or-later` | `excluded-credentials` | — | 2026-12-25 | `commit:85ca4b03` | GPL-3 fork of sagarchaulagai/multiscraper (27 JS scrapers); embeds hardcoded TMDB key and has no tests. Top GPL native-port candidate once key is replaced with env. |
 | Gujjugaming2k/animestream-addon | `stremio` | `unlicensed` | `excluded-no-license` | — | 2026-12-25 | — | Unmodified fork of Zen0-99 repository with no license. |
 | Gujjugaming2k/moviebox-addons-stremio | `stremio` | `unknown` | `excluded-no-license` | — | 2026-12-25 | — | Original TS Stremio addon; package.json declares MIT but no root GitHub LICENSE file exists, and no public manifest was found. |
 | Gujjugaming2k/stremio-addon | `stremio` | `unlicensed` | `excluded-no-license` | — | 2026-12-25 | — | Fork of CodeyHarsh VidKing Puppeteer private addon with no license. |
@@ -185,6 +185,7 @@ Counts reflect audited repository/source entries, **not** inflated upstream mani
 | vkrml/Telegram-Stremio | `stremio` | `GPL-3.0-or-later` | `excluded-out-of-scope` | — | 2026-12-25 | — | Links4U Archive rebrand that deletes Stremio routes; not a Stremio provider. |
 | qweadsf/vega-stremio-addon | `stremio` | `unknown` | `excluded-unavailable` | — | 2026-12-25 | `commit:771dfba0` | Old app fork with nested legacy add-on; only unique commit is a broken Vercel rewrite, and legacy loader uses unpinned Node vm execution. Target repo is rohan-js/vega-stremio-addon. |
 | Gujjugaming2k/webstreamr | `stremio` | `MIT` | `excluded-unverified` | — | 2026-12-25 | — | MIT fork of archived webstreamr/webstreamr adding configured manifest VFlixPrime 0.58.7; public host deprecated, not ported yet. |
+| vkrml/multiscraper | `stremio` | `GPL-3.0-only` | `integrated-native` | `native.ms-dahmermovies` | 2026-12-25 | `commit:85ca4b032492` | Ported dahmermovies.js cleanly (GPL-3.0-only, hardcoded TMDB key stripped, pure open-directory regex parser) in src/providers/native/multiscraper.ts. Remaining 26 scrapers excluded: 4 overlap with MIT webstreamr, 8 require cheerio, 14 depend on hardcoded keys/cookies/CAPTCHA/third-party decrypt APIs. |
 | webstreamr/webstreamr | `stremio` | `MIT` | `integrated-native` | `native.vixsrc`, `native.rgshows` | 2026-12-25 | `commit:720c9bb651a7` | Ported VixSrc and RgShows cleanly under MIT attribution in src/providers/native/webstreamr.ts (no cheerio, no IP spoofing, mock contract-tested; run npm run health:live to verify live reachability). Public endpoint webstreamr.hayd.uk remains deprecated. VidSrc (random IP spoofing/cheerio) and FourKHDHub/HDHub4u (cheerio/multi-hop redirects) are excluded. |
 | Hasan5858/vega-provider | `vega` | `unlicensed` | `excluded-no-license` | — | 2026-12-25 | — | Personal Vega format fork; unverified and no license. |
 | vega-org/plugins | `vega` | `unlicensed` | `excluded-no-license` | — | 2026-12-25 | `commit:46852eb7b8bf` | Five official self-hosted/personal plugins (NASA Video Archive, Jellyfin/Emby, Plex, WebDAV/Local Share, Internet Archive); no repo license file detected. |
