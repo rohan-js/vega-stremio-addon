@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070a10">
+  <meta name="description" content="Live health and availability of the Vega Streams provider network. Refreshes every 15 seconds, with no secrets or upstream details exposed.">
+  <title>Network status — Vega Streams</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body data-page="status">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Vega Streams — home">
+        <img src="/assets/logo.svg" alt="" width="42" height="42">
+        <span class="brand-word" aria-hidden="true"><span class="brand-name">VEGA</span><span class="brand-sub">STREAMS</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/configure">Configure</a>
+        <a class="nav-link" href="/status" aria-current="page">Status</a>
+      </nav>
+      <a class="button button-primary button-small nav-cta" href="/configure">
+        <span>Configure</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero--status" aria-labelledby="status-title">
+      <div class="page-hero-backdrop" aria-hidden="true"></div>
+      <div class="container page-hero-grid page-hero-grid--status">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Network status</p>
+          <h1 id="status-title">The network, in <em>plain sight.</em></h1>
+          <p class="lead">A live read on this Vega instance and every provider it knows about. No upstream URLs, no error traces, no secrets. Just what is up, what needs a look, and when it was last checked.</p>
+        </div>
+        <div class="status-console" role="group" aria-label="Status refresh controls">
+          <div class="status-console-top">
+            <span class="status-pill" data-overall-pill data-tone="neutral">
+              <span class="status-pip" aria-hidden="true"></span>
+              <span data-overall-pill-text>Connecting…</span>
+            </span>
+            <button class="button button-secondary button-small" type="button" data-status-refresh>
+              <span class="spinner" aria-hidden="true" hidden></span>
+              <svg class="refresh-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.35M20 5v6h-6"/></svg>
+              <span>Refresh now</span>
+            </button>
+          </div>
+          <p class="refresh-meta">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-refresh-meta>Auto-refreshing every 15 seconds</span>
+          </p>
+          <div class="console-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="status-banner status-banner--error" id="status-error-banner" hidden role="status">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2v.2"/></svg>
+        <div>
+          <strong>Couldn't refresh the status.</strong>
+          <span data-status-error-text>Showing the last known snapshot. Vega will try again automatically.</span>
+        </div>
+        <button class="text-button" type="button" data-status-retry>Retry now</button>
+      </div>
+    </div>
+
+    <div class="container" id="status-initial-loading">
+      <div class="status-skeleton" aria-hidden="true">
+        <div class="skeleton-facts">
+          <div class="skeleton-card"><span class="skeleton-line skeleton-line--sm"></span><span class="skeleton-line skeleton-line--lg"></span><span class="skeleton-line skeleton-line--md"></span></div>
+          <div class="skeleton-card"><span class="skeleton-line skeleton-line--sm"></span><span class="skeleton-line skeleton-line--lg"></span><span class="skeleton-line skeleton-line--md"></span></div>
+          <div class="skeleton-card"><span class="skeleton-line skeleton-line--sm"></span><span class="skeleton-line skeleton-line--lg"></span><span class="skeleton-line skeleton-line--md"></span></div>
+          <div class="skeleton-card"><span class="skeleton-line skeleton-line--sm"></span><span class="skeleton-line skeleton-line--lg"></span><span class="skeleton-line skeleton-line--md"></span></div>
+        </div>
+        <div class="skeleton-table">
+          <span class="skeleton-line skeleton-line--title"></span>
+          <span class="skeleton-row"></span>
+          <span class="skeleton-row"></span>
+          <span class="skeleton-row"></span>
+        </div>
+      </div>
+      <p class="sr-only" role="status">Loading live network status…</p>
+    </div>
+
+    <section class="section status-fatal" id="status-fatal" hidden aria-labelledby="status-fatal-title">
+      <div class="container">
+        <div class="fatal-card">
+          <span class="state-icon state-icon--warn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 3.5 19h17L12 3.5Z"/><path d="M12 9.5v4.4M12 16.6v.2"/></svg>
+          </span>
+          <p class="eyebrow eyebrow--plain">Signal interrupted</p>
+          <h2 id="status-fatal-title">We couldn't reach the status endpoint.</h2>
+          <p data-status-fatal-text>This Vega instance didn't answer. Check that the server is running; this page will also keep trying on its own.</p>
+          <button class="button button-primary" type="button" data-status-retry>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.35M20 5v6h-6"/></svg>
+            Try again now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-dashboard" id="status-dashboard" hidden>
+      <section class="section status-section status-section--facts" aria-label="Service summary">
+        <div class="container">
+          <div class="status-facts">
+            <article class="fact-card fact-card--service" data-service-card data-tone="neutral">
+              <div class="fact-top">
+                <span class="fact-label">Service</span>
+                <span class="fact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21"/></svg>
+                </span>
+              </div>
+              <p class="fact-value" data-service-status>Checking…</p>
+              <p class="fact-meta" data-service-meta>Waiting for a reply</p>
+            </article>
+            <article class="fact-card">
+              <div class="fact-top">
+                <span class="fact-label">Version</span>
+                <span class="fact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5"/></svg>
+                </span>
+              </div>
+              <p class="fact-value" data-status-version>—</p>
+              <p class="fact-meta">Vega Streams release</p>
+            </article>
+            <article class="fact-card">
+              <div class="fact-top">
+                <span class="fact-label">Uptime</span>
+                <span class="fact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+                </span>
+              </div>
+              <p class="fact-value" data-status-uptime>—</p>
+              <p class="fact-meta">Since this process started</p>
+            </article>
+            <article class="fact-card">
+              <div class="fact-top">
+                <span class="fact-label">Health region</span>
+                <span class="fact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                </span>
+              </div>
+              <p class="fact-value" data-status-region>—</p>
+              <p class="fact-meta">Where probes are measured from</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section status-section status-section--overview" aria-labelledby="overview-title">
+        <div class="container">
+          <div class="status-section-head">
+            <div>
+              <p class="eyebrow">Provider network</p>
+              <h2 class="section-title" id="overview-title">Coverage at a <em>glance.</em></h2>
+            </div>
+            <p class="section-note">Availability is measured against this instance's current rules. Health reflects the latest probe results, not a promise about any single stream.</p>
+          </div>
+          <div class="overview-grid">
+            <div class="count-grid">
+              <article class="count-card" data-count-card="total">
+                <div class="count-head">
+                  <span class="count-label">In the index</span>
+                  <span class="count-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/></svg>
+                  </span>
+                </div>
+                <p class="count-value" data-count="total">—</p>
+                <p class="count-note">Reviewed entries known to this server</p>
+              </article>
+              <article class="count-card" data-count-card="available">
+                <div class="count-head">
+                  <span class="count-label">Available here</span>
+                  <span class="count-glyph count-glyph--gold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.2c0 4.3 2.8 7.7 7 9.8 4.2-2.1 7-5.5 7-9.8V6l-7-3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+                  </span>
+                </div>
+                <p class="count-value" data-count="available">—</p>
+                <p class="count-note">Eligible for selection in the configurator</p>
+              </article>
+              <article class="count-card" data-count-card="healthy">
+                <div class="count-head">
+                  <span class="count-label">In good health</span>
+                  <span class="count-glyph count-glyph--healthy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21"/></svg>
+                  </span>
+                </div>
+                <p class="count-value" data-count="healthy">—</p>
+                <p class="count-note">Available providers with a healthy state</p>
+              </article>
+              <article class="count-card" data-count-card="degraded">
+                <div class="count-head">
+                  <span class="count-label">Showing strain</span>
+                  <span class="count-glyph count-glyph--warn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9M12 17.5v.2"/><circle cx="12" cy="12" r="9"/></svg>
+                  </span>
+                </div>
+                <p class="count-value" data-count="degraded">—</p>
+                <p class="count-note">Available, but carrying a lower health score</p>
+              </article>
+            </div>
+            <article class="dist-card" aria-labelledby="dist-title">
+              <div class="dist-card-head">
+                <p class="panel-kicker">Health mix</p>
+                <h3 id="dist-title">Of the sources available to you</h3>
+              </div>
+              <div class="distribution-bar" role="img" data-dist-bar aria-label="Distribution of health states among available providers">
+                <span class="dist-segment dist-segment--healthy" data-dist-seg="healthy"></span>
+                <span class="dist-segment dist-segment--degraded" data-dist-seg="degraded"></span>
+                <span class="dist-segment dist-segment--other" data-dist-seg="other"></span>
+              </div>
+              <p class="dist-empty" data-dist-empty hidden>No available providers to chart yet.</p>
+              <dl class="dist-legend">
+                <div><dt><span class="legend-dot legend-dot--healthy" aria-hidden="true"></span>Healthy</dt><dd data-dist-legend="healthy">—</dd></div>
+                <div><dt><span class="legend-dot legend-dot--degraded" aria-hidden="true"></span>Degraded</dt><dd data-dist-legend="degraded">—</dd></div>
+                <div><dt><span class="legend-dot legend-dot--other" aria-hidden="true"></span>Other / awaiting probe</dt><dd data-dist-legend="other">—</dd></div>
+              </dl>
+              <p class="dist-note" data-dist-note>Waiting for the first reading.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section status-section status-section--ledger" aria-labelledby="ledger-title">
+        <div class="container">
+          <div class="status-section-head">
+            <div>
+              <p class="eyebrow">The ledger</p>
+              <h2 class="section-title" id="ledger-title">Every provider, <em>one clear read.</em></h2>
+            </div>
+            <p class="section-note">Only availability, health, and timing are shown here. No secrets, upstream URLs, or raw error details ever reach this page.</p>
+          </div>
+          <div class="ledger-card">
+            <div class="ledger-toolbar" id="status-ledger-toolbar" hidden>
+              <div class="search-field">
+                <label class="sr-only" for="status-search">Search providers</label>
+                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+                <input id="status-search" type="search" placeholder="Search by name, ecosystem, or capability…" autocomplete="off" spellcheck="false">
+                <button class="search-clear" type="button" data-status-clear-search aria-label="Clear provider search" hidden>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <div class="filter-chips" id="status-filters" role="group" aria-label="Filter providers by health or availability"></div>
+            </div>
+            <div class="ledger-count-row" id="status-count-row" hidden>
+              <p data-status-visible-count role="status"></p>
+            </div>
+            <div class="table-scroll" id="provider-ledger-scroll" hidden>
+              <table class="status-table">
+                <caption class="sr-only">Provider availability and health status for this Vega Streams instance</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Provider</th>
+                    <th scope="col">Ecosystem</th>
+                    <th scope="col">Availability</th>
+                    <th scope="col">Health</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Latency</th>
+                    <th scope="col">Last checked</th>
+                  </tr>
+                </thead>
+                <tbody id="status-table-body"></tbody>
+              </table>
+            </div>
+            <div class="ledger-empty" id="status-filter-empty" hidden>
+              <span class="state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2M8.5 10.8h4.6"/></svg>
+              </span>
+              <div>
+                <h3>No providers in this view.</h3>
+                <p>Try another filter or clear the search to see the full ledger.</p>
+                <button class="button button-secondary button-small" type="button" data-status-clear-filters>Clear search &amp; filters</button>
+              </div>
+            </div>
+            <div class="ledger-empty" id="status-no-providers" hidden>
+              <span class="state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/></svg>
+              </span>
+              <div>
+                <h3>No providers are registered yet.</h3>
+                <p>Once this instance has reviewed providers, their availability and health readings will appear here automatically.</p>
+              </div>
+            </div>
+          </div>
+          <div class="status-foot">
+            <p>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.2"/></svg>
+              <span>This page polls only this instance's status endpoint every 15 seconds. Leaving the tab refreshes it as soon as you return.</span>
+            </p>
+            <a class="text-link" href="/configure">
+              Build your add-on
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Vega Streams — home">
+          <img src="/assets/logo.svg" alt="" width="36" height="36">
+          <span class="brand-word" aria-hidden="true"><span class="brand-name">VEGA</span><span class="brand-sub">STREAMS</span></span>
+        </a>
+        <p>A calmer front door to your Stremio library. Open-source, self-hosted, and SFW by design.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h2 class="footer-title">Explore</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/configure">Configure</a></li>
+          <li><a href="/status">Network status</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-title">Principles</h2>
+        <ul class="footer-plain">
+          <li>Strictly SFW sources</li>
+          <li>No remote code execution</li>
+          <li>Signed media proxy</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">This instance</h2>
+        <ul class="footer-plain">
+          <li>Self-hosted by design</li>
+          <li>No analytics or cookies</li>
+          <li>Local assets only</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Vega Streams. Built for Stremio.</p>
+      <p class="footer-signal"><span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Signal over noise.</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" role="status" aria-live="polite" data-announcer></div>
+</body>
+</html>

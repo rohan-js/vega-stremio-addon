@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx="72%" cy="36%" r="82%">
+      <stop offset="0" stop-color="#1a2940"/>
+      <stop offset=".34" stop-color="#0e1829"/>
+      <stop offset=".72" stop-color="#080c14"/>
+      <stop offset="1" stop-color="#06090f"/>
+    </radialGradient>
+    <radialGradient id="vega-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f6d48e" stop-opacity=".26"/>
+      <stop offset=".3" stop-color="#e8c57a" stop-opacity=".1"/>
+      <stop offset=".68" stop-color="#7592c4" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#7592c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizon-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".62" stop-color="#06090f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#06090f" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="dust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7b4ff" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#8aa9e4" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#8aa9e4" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="star-glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="hot-star" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff7e6"/>
+      <stop offset=".35" stop-color="#f6d998"/>
+      <stop offset="1" stop-color="#e9c67a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- Soft galactic band -->
+  <g transform="rotate(-22 1120 410)" filter="url(#soft-blur)">
+    <ellipse cx="1140" cy="400" rx="760" ry="92" fill="url(#dust)"/>
+    <ellipse cx="1010" cy="445" rx="440" ry="38" fill="#7999d6" fill-opacity=".08"/>
+    <ellipse cx="1310" cy="330" rx="330" ry="48" fill="#e8c57a" fill-opacity=".045"/>
+  </g>
+
+  <!-- Vega light bloom -->
+  <circle cx="1128" cy="398" r="540" fill="url(#vega-halo)"/>
+  <circle cx="1128" cy="398" r="168" fill="#edc77c" fill-opacity=".035" filter="url(#soft-blur)"/>
+
+  <!-- Observatory rings -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="1128" cy="398" r="214" stroke="#d5dfef" stroke-opacity=".075" stroke-width="1"/>
+    <circle cx="1128" cy="398" r="332" stroke="#d5dfef" stroke-opacity=".055" stroke-width="1"/>
+    <circle cx="1128" cy="398" r="494" stroke="#d5dfef" stroke-opacity=".045" stroke-width="1"/>
+    <circle cx="1128" cy="398" r="594" stroke="#edc77c" stroke-opacity=".06" stroke-width="1" stroke-dasharray="2 13"/>
+    <path d="M1128 4v210M1128 582v414M580 398h202M1368 398h220" stroke="#d5dfef" stroke-opacity=".055"/>
+    <path d="M630 62 1600 820M46 704 790 200" stroke="#edc77c" stroke-opacity=".038"/>
+    <path d="M1340 188A286 286 0 0 1 1406 330" stroke="#edc77c" stroke-opacity=".28" stroke-width="1.4"/>
+    <path d="M880 660A332 332 0 0 1 804 470" stroke="#88a9e5" stroke-opacity=".24" stroke-width="1.4"/>
+    <ellipse cx="1128" cy="398" rx="386" ry="144" transform="rotate(-28 1128 398)" stroke="#edc77c" stroke-opacity=".13"/>
+    <ellipse cx="1128" cy="398" rx="360" ry="112" transform="rotate(31 1128 398)" stroke="#87a8e4" stroke-opacity=".1"/>
+  </g>
+
+  <!-- Distant stars: cool white -->
+  <g fill="#e8eef9">
+    <circle cx="92" cy="122" r="1.2" opacity=".42"/>
+    <circle cx="176" cy="286" r="1" opacity=".3"/>
+    <circle cx="248" cy="88" r="1.6" opacity=".52"/>
+    <circle cx="322" cy="204" r=".9" opacity=".34"/>
+    <circle cx="408" cy="130" r="1.2" opacity=".38"/>
+    <circle cx="492" cy="70" r=".9" opacity=".4"/>
+    <circle cx="534" cy="262" r="1.3" opacity=".34"/>
+    <circle cx="634" cy="176" r="1" opacity=".45"/>
+    <circle cx="704" cy="92" r="1.5" opacity=".48"/>
+    <circle cx="762" cy="312" r="1" opacity=".3"/>
+    <circle cx="824" cy="140" r="1.2" opacity=".42"/>
+    <circle cx="906" cy="62" r=".9" opacity=".35"/>
+    <circle cx="964" cy="234" r="1.4" opacity=".42"/>
+    <circle cx="1026" cy="118" r="1" opacity=".36"/>
+    <circle cx="1092" cy="68" r="1.2" opacity=".45"/>
+    <circle cx="1184" cy="142" r="1" opacity=".42"/>
+    <circle cx="1262" cy="72" r="1.4" opacity=".52"/>
+    <circle cx="1354" cy="158" r="1" opacity=".38"/>
+    <circle cx="1432" cy="88" r="1.2" opacity=".44"/>
+    <circle cx="1518" cy="192" r="1.5" opacity=".5"/>
+    <circle cx="1566" cy="64" r="1" opacity=".36"/>
+    <circle cx="1508" cy="332" r="1.2" opacity=".44"/>
+    <circle cx="1456" cy="456" r="1" opacity=".36"/>
+    <circle cx="1542" cy="560" r="1.4" opacity=".42"/>
+    <circle cx="1478" cy="688" r="1" opacity=".34"/>
+    <circle cx="1548" cy="824" r="1.2" opacity=".38"/>
+    <circle cx="1392" cy="768" r=".9" opacity=".3"/>
+    <circle cx="1324" cy="866" r="1.3" opacity=".36"/>
+    <circle cx="1242" cy="768" r="1" opacity=".3"/>
+    <circle cx="1148" cy="902" r="1.2" opacity=".34"/>
+    <circle cx="1076" cy="794" r=".9" opacity=".36"/>
+    <circle cx="984" cy="882" r="1.3" opacity=".38"/>
+    <circle cx="904" cy="706" r="1" opacity=".3"/>
+    <circle cx="846" cy="854" r="1.2" opacity=".34"/>
+    <circle cx="764" cy="752" r=".9" opacity=".3"/>
+    <circle cx="688" cy="882" r="1.4" opacity=".4"/>
+    <circle cx="604" cy="806" r="1" opacity=".3"/>
+    <circle cx="516" cy="712" r="1.2" opacity=".34"/>
+    <circle cx="446" cy="862" r="1" opacity=".36"/>
+    <circle cx="362" cy="766" r="1.4" opacity=".36"/>
+    <circle cx="272" cy="890" r="1" opacity=".3"/>
+    <circle cx="198" cy="742" r="1.2" opacity=".32"/>
+    <circle cx="108" cy="832" r=".9" opacity=".3"/>
+    <circle cx="52" cy="676" r="1.3" opacity=".32"/>
+    <circle cx="70" cy="528" r="1" opacity=".36"/>
+    <circle cx="94" cy="392" r="1.2" opacity=".32"/>
+    <circle cx="36" cy="252" r=".9" opacity=".36"/>
+    <circle cx="152" cy="606" r="1" opacity=".28"/>
+    <circle cx="250" cy="520" r="1.2" opacity=".34"/>
+    <circle cx="342" cy="604" r=".9" opacity=".3"/>
+    <circle cx="448" cy="526" r="1.1" opacity=".3"/>
+    <circle cx="568" cy="612" r="1" opacity=".32"/>
+    <circle cx="660" cy="540" r="1.3" opacity=".36"/>
+    <circle cx="760" cy="620" r=".9" opacity=".26"/>
+    <circle cx="864" cy="552" r="1" opacity=".3"/>
+    <circle cx="988" cy="598" r="1.2" opacity=".38"/>
+    <circle cx="1062" cy="716" r=".9" opacity=".28"/>
+    <circle cx="1178" cy="658" r="1" opacity=".3"/>
+    <circle cx="1272" cy="604" r="1.2" opacity=".36"/>
+    <circle cx="1368" cy="632" r=".9" opacity=".28"/>
+  </g>
+
+  <!-- Distant stars: warm gold -->
+  <g fill="#edc77c">
+    <circle cx="134" cy="206" r="1.2" opacity=".48"/>
+    <circle cx="372" cy="340" r="1" opacity=".42"/>
+    <circle cx="472" cy="182" r="1.5" opacity=".46"/>
+    <circle cx="590" cy="110" r="1" opacity=".5"/>
+    <circle cx="790" cy="230" r="1.2" opacity=".46"/>
+    <circle cx="882" cy="330" r="1" opacity=".42"/>
+    <circle cx="952" cy="152" r="1.4" opacity=".55"/>
+    <circle cx="1020" cy="310" r="1" opacity=".42"/>
+    <circle cx="1290" cy="194" r="1.2" opacity=".54"/>
+    <circle cx="1388" cy="280" r="1" opacity=".5"/>
+    <circle cx="1488" cy="374" r="1.3" opacity=".5"/>
+    <circle cx="1420" cy="568" r="1.1" opacity=".44"/>
+    <circle cx="1308" cy="494" r="1" opacity=".46"/>
+    <circle cx="1198" cy="542" r="1.2" opacity=".42"/>
+    <circle cx="1110" cy="642" r=".9" opacity=".36"/>
+    <circle cx="966" cy="510" r="1" opacity=".4"/>
+    <circle cx="858" cy="438" r="1.2" opacity=".42"/>
+    <circle cx="744" cy="420" r="1" opacity=".38"/>
+    <circle cx="626" cy="336" r="1.1" opacity=".38"/>
+    <circle cx="304" cy="406" r="1.1" opacity=".34"/>
+    <circle cx="180" cy="488" r="1" opacity=".36"/>
+    <circle cx="66" cy="588" r="1.2" opacity=".32"/>
+    <circle cx="420" cy="664" r="1" opacity=".34"/>
+    <circle cx="612" cy="714" r="1.2" opacity=".32"/>
+    <circle cx="804" cy="786" r=".9" opacity=".28"/>
+    <circle cx="1002" cy="822" r="1" opacity=".32"/>
+    <circle cx="1222" cy="842" r="1.1" opacity=".3"/>
+    <circle cx="1414" cy="842" r="1" opacity=".3"/>
+  </g>
+
+  <!-- A few bright pinpricks -->
+  <g fill="#fff5df" filter="url(#star-glow)">
+    <circle cx="248" cy="88" r="2" opacity=".8"/>
+    <circle cx="704" cy="92" r="1.9" opacity=".75"/>
+    <circle cx="952" cy="152" r="2.2" fill="#f5d696" opacity=".85"/>
+    <circle cx="1290" cy="194" r="1.9" opacity=".72"/>
+    <circle cx="1432" cy="88" r="1.6" opacity=".7"/>
+    <circle cx="1456" cy="456" r="1.8" fill="#f5d696" opacity=".8"/>
+    <circle cx="862" cy="552" r="1.7" opacity=".68"/>
+    <circle cx="660" cy="540" r="1.7" fill="#f5d696" opacity=".7"/>
+    <circle cx="342" cy="604" r="1.6" opacity=".65"/>
+    <circle cx="1128" cy="398" r="7.5" fill="#fff1cf"/>
+    <circle cx="1322" cy="246" r="3.2" fill="#ffedc8"/>
+    <circle cx="1408" cy="340" r="2.7" fill="#ffedc8"/>
+    <circle cx="1340" cy="526" r="2.4" fill="#ffedc8"/>
+    <circle cx="1238" cy="528" r="2.2" fill="#fff1cf"/>
+    <circle cx="910" cy="304" r="2.3" fill="#cfdefb"/>
+    <circle cx="978" cy="388" r="1.9" fill="#cfdefb"/>
+  </g>
+
+  <!-- Lyra constellation -->
+  <g fill="none" stroke="#edc77c" stroke-width="1.15" stroke-opacity=".32" stroke-linejoin="round">
+    <path d="M1128 398 1248 288 1322 246 1348 340 1318 458 1238 528 1128 398"/>
+    <path d="M1348 340 1408 340 1340 526"/>
+    <path d="M1318 458 1238 528 1340 526"/>
+  </g>
+  <g fill="#f8dda2">
+    <circle cx="1128" cy="398" r="4.5"/>
+    <circle cx="1248" cy="288" r="2.6"/>
+    <circle cx="1322" cy="246" r="3.1"/>
+    <circle cx="1348" cy="340" r="2"/>
+    <circle cx="1318" cy="458" r="2.2"/>
+    <circle cx="1238" cy="528" r="2.4"/>
+    <circle cx="1408" cy="340" r="2"/>
+    <circle cx="1340" cy="526" r="2.7"/>
+  </g>
+
+  <!-- Vega: four-point glint -->
+  <g filter="url(#star-glow)">
+    <circle cx="1128" cy="398" r="21" fill="url(#hot-star)" opacity=".9"/>
+  </g>
+  <path d="M1128 330c2.2 46.5 21.5 65.8 68 68-46.5 2.2-65.8 21.5-68 68-2.2-46.5-21.5-65.8-68-68 46.5-2.2 65.8-21.5 68-68Z" fill="#fbe3ad"/>
+  <path d="M1128 372c1 16 6.4 21.4 22.4 26-16 4.6-21.4 10-22.4 26-1-16-6.4-21.4-22.4-26 16-4.6 21.4-10 22.4-26Z" fill="#fffaf0" opacity=".9" transform="rotate(45 1128 398)"/>
+
+  <!-- Small constellation ticks and crosshairs -->
+  <g fill="none" stroke="#edc77c" stroke-opacity=".28">
+    <path d="M1090 398h-22m28 0h-6M1128 436v22m0-28v-6"/>
+    <circle cx="1128" cy="398" r="62" stroke-opacity=".1" stroke-dasharray="2 9"/>
+  </g>
+
+  <!-- A second, quieter constellation on the left -->
+  <g fill="none" stroke="#9fb7e3" stroke-width="1" stroke-opacity=".16">
+    <path d="M170 268 252 232 316 292 286 372 194 360Z"/>
+    <path d="M316 292 392 246"/>
+  </g>
+  <g fill="#d8e4f8" opacity=".62">
+    <circle cx="170" cy="268" r="2"/>
+    <circle cx="252" cy="232" r="2.6"/>
+    <circle cx="316" cy="292" r="2"/>
+    <circle cx="286" cy="372" r="1.8"/>
+    <circle cx="194" cy="360" r="1.8"/>
+    <circle cx="392" cy="246" r="1.6"/>
+  </g>
+
+  <!-- Four-point accent stars -->
+  <g fill="#f5d79a" opacity=".8">
+    <path d="M1376 694c.9 8.3 3.9 11.3 12.2 12.2-8.3.9-11.3 3.9-12.2 12.2-.9-8.3-3.9-11.3-12.2-12.2 8.3-.9 11.3-3.9 12.2-12.2Z"/>
+    <path d="M682 364c.7 6.4 3 8.7 9.4 9.4-6.4.7-8.7 3-9.4 9.4-.7-6.4-3-8.7-9.4-9.4 6.4-.7 8.7-3 9.4-9.4Z" opacity=".7"/>
+    <path d="M922 652c.6 5.3 2.5 7.2 7.8 7.8-5.3.6-7.2 2.5-7.8 7.8-.6-5.3-2.5-7.2-7.8-7.8 5.3-.6 7.2-2.5 7.8-7.8Z" fill="#d5e2fb" opacity=".6"/>
+  </g>
+
+  <rect width="1600" height="1000" fill="url(#horizon-fade)"/>
+</svg>

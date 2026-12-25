@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070a10">
+  <meta name="description" content="Vega Streams turns a curated federation of SFW film and series sources into one calm, health-aware Stremio add-on. Self-hosted, signed, and quiet.">
+  <title>Vega Streams — Find the signal in the noise</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Vega Streams — home">
+        <img src="/assets/logo.svg" alt="" width="42" height="42">
+        <span class="brand-word" aria-hidden="true"><span class="brand-name">VEGA</span><span class="brand-sub">STREAMS</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/" aria-current="page">Overview</a>
+        <a class="nav-link" href="/configure">Configure</a>
+        <a class="nav-link" href="/status">Status</a>
+      </nav>
+      <a class="button button-primary button-small nav-cta" href="/configure">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+        <span>Install</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Stremio add-on <span class="eyebrow-sep" aria-hidden="true"></span> Self-hosted</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line">Find the</span>
+            <span class="hero-line"><em>signal</em> in</span>
+            <span class="hero-line">the noise.</span>
+          </h1>
+          <p class="lead hero-lead">Vega Streams distills a curated federation of film and series sources into one fast, strictly SFW Stremio add-on. You pick the sources and the pace. We handle the ranking, the proxy, and the quiet.</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-lg" href="/configure">
+              <span>Configure your add-on</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button button-secondary button-lg" href="/status">
+              <span class="status-pip" aria-hidden="true"></span>
+              <span>Inspect the network</span>
+            </a>
+          </div>
+          <ul class="hero-meta" aria-label="At a glance">
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              No account or extension
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              No third-party scripts
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              Strictly SFW, always
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="signal-scope">
+            <div class="scope-halo" aria-hidden="true"></div>
+            <svg class="scope-svg" viewBox="0 0 600 600" role="img" aria-labelledby="scope-title scope-desc">
+              <title id="scope-title">Vega signal scope</title>
+              <desc id="scope-desc">A luminous four-point star named Vega sits at the centre of a circular observatory dial, surrounded by fine orbital arcs, tick marks, and a faint constellation.</desc>
+              <defs>
+                <radialGradient id="scope-core" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#1c2c45"/>
+                  <stop offset=".56" stop-color="#0d1523"/>
+                  <stop offset="1" stop-color="#080c14"/>
+                </radialGradient>
+                <radialGradient id="scope-bloom" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#efca82" stop-opacity=".36"/>
+                  <stop offset=".44" stop-color="#efca82" stop-opacity=".1"/>
+                  <stop offset="1" stop-color="#efca82" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="scope-vega" cx="44%" cy="40%" r="68%">
+                  <stop offset="0" stop-color="#fff9e9"/>
+                  <stop offset=".46" stop-color="#f6d58f"/>
+                  <stop offset="1" stop-color="#cf9b4b"/>
+                </radialGradient>
+                <linearGradient id="scope-rim" x1="80" y1="60" x2="520" y2="540" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#f5d797" stop-opacity=".8"/>
+                  <stop offset=".38" stop-color="#f5d797" stop-opacity=".12"/>
+                  <stop offset=".7" stop-color="#c9d9f3" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="#c9d9f3" stop-opacity=".04"/>
+                </linearGradient>
+                <clipPath id="scope-clip"><circle cx="300" cy="300" r="286"/></clipPath>
+              </defs>
+
+              <circle cx="300" cy="300" r="286" fill="url(#scope-core)" stroke="url(#scope-rim)" stroke-width="1.4"/>
+              <g clip-path="url(#scope-clip)">
+                <circle cx="300" cy="300" r="238" fill="url(#scope-bloom)"/>
+
+                <g fill="none" stroke="#d8e3f5" stroke-opacity=".065">
+                  <path d="M0 300h600M300 0v600M92 92l416 416M508 92 92 508"/>
+                  <circle cx="300" cy="300" r="218"/>
+                  <circle cx="300" cy="300" r="158"/>
+                </g>
+
+                <circle cx="300" cy="300" r="246" fill="none" stroke="#edc77c" stroke-opacity=".62" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="228 130 64 130 88 1400" transform="rotate(-72 300 300)"/>
+                <circle cx="300" cy="300" r="255" fill="none" stroke="#d8e3f5" stroke-opacity=".28" stroke-width="3" stroke-dasharray="1 9.68"/>
+                <circle cx="300" cy="300" r="255" fill="none" stroke="#edc77c" stroke-opacity=".45" stroke-width="7" stroke-dasharray="1.5 81.9" transform="rotate(12 300 300)"/>
+                <circle cx="300" cy="300" r="194" fill="none" stroke="#d8e3f5" stroke-opacity=".14"/>
+                <circle cx="300" cy="300" r="134" fill="none" stroke="#d8e3f5" stroke-opacity=".12" stroke-dasharray="2 8"/>
+                <circle cx="300" cy="300" r="282" fill="none" stroke="#edc77c" stroke-opacity=".28" stroke-width="1" stroke-dasharray="72 90"/>
+
+                <ellipse cx="300" cy="300" rx="274" ry="116" transform="rotate(-28 300 300)" fill="none" stroke="#edc77c" stroke-opacity=".33"/>
+                <ellipse cx="300" cy="300" rx="260" ry="82" transform="rotate(34 300 300)" fill="none" stroke="#8fb3f4" stroke-opacity=".19"/>
+
+                <g fill="#f2cf88">
+                  <circle cx="467" cy="136" r="7" fill-opacity=".12"/>
+                  <circle cx="467" cy="136" r="3.2"/>
+                  <circle cx="80" cy="186" r="2.5" fill="#a9c4f7" fill-opacity=".8"/>
+                  <circle cx="438" cy="470" r="2" fill-opacity=".65"/>
+                </g>
+
+                <g fill="none" stroke="#edc77c" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m406 150 58-30 42 36-26 58-68-40" stroke-opacity=".4" stroke-width="1.2"/>
+                  <path d="m480 214 22 50-42 36" stroke-opacity=".3" stroke-width="1.1"/>
+                </g>
+                <g fill="#f6db9f">
+                  <circle cx="406" cy="150" r="2.6"/>
+                  <circle cx="464" cy="120" r="3.2"/>
+                  <circle cx="506" cy="156" r="2.2"/>
+                  <circle cx="480" cy="214" r="2.8"/>
+                  <circle cx="412" cy="174" r="2"/>
+                  <circle cx="502" cy="264" r="2.2"/>
+                  <circle cx="460" cy="300" r="1.8"/>
+                </g>
+
+                <g fill="#e8eef9">
+                  <circle cx="124" cy="112" r="1.6" opacity=".55"/>
+                  <circle cx="180" cy="220" r="1.2" opacity=".42"/>
+                  <circle cx="148" cy="384" r="1.8" opacity=".38"/>
+                  <circle cx="216" cy="478" r="1.3" opacity=".46"/>
+                  <circle cx="332" cy="522" r="1.7" opacity=".42"/>
+                  <circle cx="438" cy="438" r="1.2" opacity=".48"/>
+                  <circle cx="356" cy="90" r="1.3" opacity=".5"/>
+                  <circle cx="252" cy="142" r="1" opacity=".42"/>
+                  <circle cx="502" cy="378" r="1.4" opacity=".45"/>
+                  <circle cx="270" cy="452" r="1.1" opacity=".4"/>
+                  <circle cx="378" cy="266" r="1" opacity=".5"/>
+                  <circle cx="164" cy="296" r="1.2" opacity=".36"/>
+                </g>
+
+                <g fill="#edc77c" opacity=".7">
+                  <circle cx="200" cy="188" r="1.4"/>
+                  <circle cx="420" cy="370" r="1.2"/>
+                  <circle cx="118" cy="256" r="1.2"/>
+                  <circle cx="262" cy="506" r="1.4"/>
+                  <circle cx="438" cy="98" r="1.1"/>
+                </g>
+
+                <circle cx="300" cy="300" r="84" fill="url(#scope-bloom)"/>
+                <path d="M300 212c4.2 54.2 24.4 76.2 80 88-55.6 11.8-75.8 33.8-80 88-4.2-54.2-24.4-76.2-80-88 55.6-11.8 75.8-33.8 80-88Z" fill="url(#scope-vega)"/>
+                <path d="M300 254c3 27.8 11.8 37.4 39.8 46-28 8.6-36.8 18.2-39.8 46-3-27.8-11.8-37.4-39.8-46 28-8.6 36.8-18.2 39.8-46Z" fill="#fffaf0" opacity=".92" transform="rotate(45 300 300)"/>
+                <circle cx="300" cy="300" r="14" fill="#fff4da" fill-opacity=".38"/>
+                <circle cx="300" cy="300" r="4.5" fill="#fffdf6"/>
+              </g>
+
+              <circle cx="300" cy="300" r="300" fill="none" stroke="#d8e3f5" stroke-opacity=".07"/>
+              <path d="M300 4v14M300 582v14M4 300h14M582 300h14" stroke="#edc77c" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M54 164A282 282 0 0 1 164 54M436 54a282 282 0 0 1 110 110M546 436A282 282 0 0 1 436 546M164 546A282 282 0 0 1 54 436" fill="none" stroke="#d8e3f5" stroke-opacity=".16" stroke-linecap="round"/>
+            </svg>
+
+            <div class="scope-chip scope-chip--rank" aria-hidden="true">
+              <span class="scope-chip-icon">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2c.8 6.5 3.5 9.2 10 10-6.5.8-9.2 3.5-10 10-.8-6.5-3.5-9.2-10-10 6.5-.8 9.2-3.5 10-10Z"/></svg>
+              </span>
+              <span class="scope-chip-copy"><small>Ranked by clarity</small><strong>Best signal first</strong></span>
+            </div>
+            <div class="scope-chip scope-chip--proxy" aria-hidden="true">
+              <span class="scope-chip-icon scope-chip-icon--cool">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.8v1.6"/></svg>
+              </span>
+              <span class="scope-chip-copy"><small>Signed media proxy</small><strong>Playback, verified</strong></span>
+            </div>
+            <figcaption class="sr-only">An observatory-style illustration of Vega, the brightest star in the Lyra constellation, at the centre of a calibrated signal dial.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="signal-band-wrap" aria-labelledby="signal-band-title">
+      <div class="container">
+        <div class="signal-band" data-signal-band data-state="loading">
+          <div class="signal-band-head">
+            <div>
+              <p class="eyebrow eyebrow--plain"><span class="live-dot" aria-hidden="true"></span> Live from this instance</p>
+              <h2 id="signal-band-title">The provider network, right now.</h2>
+            </div>
+            <div class="signal-band-controls">
+              <span class="updated-label" data-home-updated>Reading the index…</span>
+              <button class="icon-button" type="button" data-home-refresh aria-label="Refresh provider statistics" title="Refresh provider statistics">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.35M20 5v6h-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <dl class="stat-grid">
+            <div class="stat-cell">
+              <dt>In the index</dt>
+              <dd data-stat="total">—</dd>
+              <p>Reviewed provider entries</p>
+            </div>
+            <div class="stat-cell">
+              <dt>Available to you</dt>
+              <dd data-stat="available">—</dd>
+              <p>Eligible for this add-on</p>
+            </div>
+            <div class="stat-cell">
+              <dt>In good health</dt>
+              <dd data-stat="healthy">—</dd>
+              <p>Passing health checks</p>
+            </div>
+            <div class="stat-cell stat-cell--warn">
+              <dt>Showing strain</dt>
+              <dd data-stat="degraded">—</dd>
+              <p>Available, but lower-scored</p>
+            </div>
+          </dl>
+          <div class="live-sources">
+            <span class="live-sources-label"><span class="status-pip" aria-hidden="true"></span> Available for your add-on</span>
+            <ul class="source-pills" data-home-providers aria-label="Available providers">
+              <li class="source-pill source-pill--quiet">Checking the index…</li>
+            </ul>
+          </div>
+          <div class="band-error" data-home-error hidden role="status">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2v.2"/></svg>
+            <span data-home-error-text>Network telemetry is taking a moment. The rest of the page still works.</span>
+            <button class="text-button" type="button" data-home-retry>Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="section-intro section-intro--split">
+          <div>
+            <p class="eyebrow">Inside the signal</p>
+            <h2 class="section-title" id="architecture-title">A quiet engine for a <em>noisy</em> web.</h2>
+          </div>
+          <p class="lead">Vega sits between your Stremio library and a guarded set of sources. Every request follows the same short path, and every source earns its place on the list.</p>
+        </div>
+
+        <div class="architecture-grid">
+          <article class="panel flow-panel">
+            <header class="panel-head">
+              <p class="panel-kicker">Request path</p>
+              <h3>From many origins to one clean list.</h3>
+              <p>When Stremio asks for a title, four careful steps turn a scattered web into a short, ordered list of streams.</p>
+            </header>
+            <ol class="flow-list">
+              <li class="flow-item">
+                <span class="flow-rail" aria-hidden="true"><span class="flow-index">01</span></span>
+                <span class="flow-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5"/></svg>
+                </span>
+                <span class="flow-copy">
+                  <h4>Curated sources answer</h4>
+                  <p>Native, sandboxed, and federated providers are queried in parallel, limited to the ones you chose.</p>
+                </span>
+                <span class="flow-tag">Resolve</span>
+              </li>
+              <li class="flow-item">
+                <span class="flow-rail" aria-hidden="true"><span class="flow-index">02</span></span>
+                <span class="flow-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.7 7.7a6.1 6.1 0 0 0 0 8.6M16.3 7.7a6.1 6.1 0 0 1 0 8.6M4.7 4.7a10.3 10.3 0 0 0 0 14.6M19.3 4.7a10.3 10.3 0 0 1 0 14.6"/></svg>
+                </span>
+                <span class="flow-copy">
+                  <h4>The core filters, ranks, and prunes</h4>
+                  <p>Results pass the SFW gate, normalize for quality, drop duplicates, and take their place by your chosen sort.</p>
+                </span>
+                <span class="flow-tag">Refine</span>
+              </li>
+              <li class="flow-item">
+                <span class="flow-rail" aria-hidden="true"><span class="flow-index">03</span></span>
+                <span class="flow-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.8v1.6"/></svg>
+                </span>
+                <span class="flow-copy">
+                  <h4>Streams that need a relay get signed</h4>
+                  <p>Header-dependent playback travels through a short-lived, signed Vega proxy URL. Everything else plays directly.</p>
+                </span>
+                <span class="flow-tag">Seal</span>
+              </li>
+              <li class="flow-item">
+                <span class="flow-rail" aria-hidden="true"><span class="flow-index">04</span></span>
+                <span class="flow-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.2"/><path d="M8 21h8M12 17v4M10 8.5l4 2.2-4 2.2v-4.4Z"/></svg>
+                </span>
+                <span class="flow-copy">
+                  <h4>Stremio gets one tidy answer</h4>
+                  <p>A clean, ordered stream list lands in your library, capped at the length you chose.</p>
+                </span>
+                <span class="flow-tag">Play</span>
+              </li>
+            </ol>
+            <div class="flow-foot">
+              <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg> Canonical de-duplication</span>
+              <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg> Health-aware scheduling</span>
+              <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg> Quality normalization</span>
+            </div>
+          </article>
+
+          <div class="architecture-side">
+            <article class="panel depth-panel">
+              <header class="panel-head">
+                <p class="panel-kicker">Choose your depth</p>
+                <h3>Fast, balanced, or deep.</h3>
+                <p>Decide how wide Vega casts its net on every request. The guardrails stay exactly the same.</p>
+              </header>
+              <div class="depth-scale" aria-hidden="true">
+                <div class="depth-row">
+                  <span class="depth-label">Fast</span>
+                  <span class="depth-bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+                  <span class="depth-note">Quick sweep of top-ranked sources</span>
+                </div>
+                <div class="depth-row depth-row--featured">
+                  <span class="depth-label">Balanced</span>
+                  <span class="depth-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+                  <span class="depth-note">Broad reach, sensible time budget</span>
+                </div>
+                <div class="depth-row">
+                  <span class="depth-label">Deep</span>
+                  <span class="depth-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                  <span class="depth-note">The widest net Vega can cast</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel rank-panel">
+              <header class="panel-head">
+                <p class="panel-kicker">Your lens</p>
+                <h3>Your list, in your order.</h3>
+                <p>Rank by resolution, by reliability, or by source. Preferred languages give matching streams a quiet nudge up the list.</p>
+              </header>
+              <div class="rank-options" aria-label="Available sort orders">
+                <span class="rank-option rank-option--active">Quality first</span>
+                <span class="rank-option">Reliability first</span>
+                <span class="rank-option">Provider order</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-intro section-intro--split">
+          <div>
+            <p class="eyebrow">Three quiet steps</p>
+            <h2 class="section-title" id="how-title">From open tab to <em>play.</em></h2>
+          </div>
+          <p class="lead">No sign-up, no extension, no scavenger hunt. The configurator writes your choices into a single install link for Stremio.</p>
+        </div>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+              </span>
+            </div>
+            <h3>Choose your sources</h3>
+            <p>Only reviewed providers that are available on your instance appear in the list. Keep them all, or hand-pick a smaller set.</p>
+          </li>
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+              </span>
+            </div>
+            <h3>Tune the signal</h3>
+            <p>Pick a pace, cap the list length, choose the qualities you care about, and decide whether subtitles and the signed proxy are on.</p>
+          </li>
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v1.7A2.8 2.8 0 0 0 6.8 21h10.4a2.8 2.8 0 0 0 2.8-2.8v-1.7"/></svg>
+              </span>
+            </div>
+            <h3>Install it once</h3>
+            <p>Generate your install link and hand it to Stremio on desktop, mobile, or the web. Your add-on stays in sync with your server.</p>
+          </li>
+        </ol>
+        <div class="how-cta">
+          <p><strong>Ready when you are.</strong> It takes less than a minute.</p>
+          <a class="button button-primary" href="/configure">
+            Open the configurator
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section safety-section" id="safety" aria-labelledby="safety-title">
+      <div class="safety-orbit" aria-hidden="true"></div>
+      <div class="container safety-grid">
+        <div class="safety-intro">
+          <p class="eyebrow">Safe by architecture</p>
+          <h2 class="section-title" id="safety-title">Guarded at every <em>layer.</em></h2>
+          <p class="lead">A Stremio add-on should feel like a front door, not an open port. Vega keeps the sharp edges on the server side and the guest list short.</p>
+          <div class="safety-seal">
+            <span class="seal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.2c0 4.3 2.8 7.7 7 9.8 4.2-2.1 7-5.5 7-9.8V6l-7-3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+            </span>
+            <span class="seal-copy"><strong>Strictly SFW, by admission.</strong><span>Adult sources are not in the index. There is no switch to add them.</span></span>
+          </div>
+          <a class="text-link" href="/status">
+            See the live network
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <ul class="safety-list">
+          <li class="safety-item">
+            <span class="safety-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.2c0 4.3 2.8 7.7 7 9.8 4.2-2.1 7-5.5 7-9.8V6l-7-3Z"/><path d="M12 8.5v4M12 15.4v.2"/></svg>
+            </span>
+            <div class="safety-copy">
+              <span class="safety-tag">01 / Content</span>
+              <h3>Strictly SFW. No exceptions.</h3>
+              <p>Only SFW-reviewed providers are admitted to the index. Adult sources never reach your catalog, and Vega filters results again at request time.</p>
+            </div>
+          </li>
+          <li class="safety-item">
+            <span class="safety-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5l-3 14"/></svg>
+            </span>
+            <div class="safety-copy">
+              <span class="safety-tag">02 / Runtime</span>
+              <h3>No remote code execution.</h3>
+              <p>Provider output is untrusted data, never server code. Dynamic adapters run inside an isolated sandbox, with no path to the host runtime.</p>
+            </div>
+          </li>
+          <li class="safety-item">
+            <span class="safety-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9" r="3.4"/><path d="m13.5 11.5-8 8M8 17l2 2M5.5 19.5l2 2"/></svg>
+            </span>
+            <div class="safety-copy">
+              <span class="safety-tag">03 / Playback</span>
+              <h3>Signed media proxy.</h3>
+              <p>Streams that need a relay travel through short-lived, signed Vega URLs. The proxy checks every signature and never becomes an open relay.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.3 2.8 7.7 7 9.8 4.2-2.1 7-5.5 7-9.8V6l-7-3Z"/></svg>
+          <p><strong>A quiet front end.</strong> This interface loads only local files from your Vega instance: no third-party fonts, analytics, trackers, cookies, or remote images.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-star" aria-hidden="true">
+            <svg viewBox="0 0 220 220" width="220" height="220" fill="none">
+              <circle cx="110" cy="110" r="96" stroke="#edc77c" stroke-opacity=".2"/>
+              <circle cx="110" cy="110" r="70" stroke="#edc77c" stroke-opacity=".26" stroke-dasharray="2 8"/>
+              <ellipse cx="110" cy="110" rx="102" ry="38" transform="rotate(-28 110 110)" stroke="#edc77c" stroke-opacity=".32"/>
+              <circle cx="165" cy="62" r="4" fill="#75d7c1"/>
+              <path d="M110 46c4.4 46 22.8 64.4 68.8 68.8-46 4.4-64.4 22.8-68.8 68.8-4.4-46-22.8-64.4-68.8-68.8 46-4.4 64.4-22.8 68.8-68.8Z" fill="#edc77c"/>
+            </svg>
+          </div>
+          <div class="cta-copy">
+            <p class="eyebrow">Your next watch starts here</p>
+            <h2 id="cta-title">Less noise. <em>More signal.</em></h2>
+            <p>Choose your sources, tune your pace, and bring Vega into Stremio in under a minute.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-primary button-lg" href="/configure">
+              Configure your add-on
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button button-secondary button-lg" href="/status">View system status</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Vega Streams — home">
+          <img src="/assets/logo.svg" alt="" width="36" height="36">
+          <span class="brand-word" aria-hidden="true"><span class="brand-name">VEGA</span><span class="brand-sub">STREAMS</span></span>
+        </a>
+        <p>A calmer front door to your Stremio library. Open-source, self-hosted, and SFW by design.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h2 class="footer-title">Explore</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/configure">Configure</a></li>
+          <li><a href="/status">Network status</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-title">Principles</h2>
+        <ul class="footer-plain">
+          <li>Strictly SFW sources</li>
+          <li>No remote code execution</li>
+          <li>Signed media proxy</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">This instance</h2>
+        <ul class="footer-plain">
+          <li>Self-hosted by design</li>
+          <li>No analytics or cookies</li>
+          <li>Local assets only</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Vega Streams. Built for Stremio.</p>
+      <p class="footer-signal"><span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Signal over noise.</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" role="status" aria-live="polite" data-announcer></div>
+</body>
+</html>

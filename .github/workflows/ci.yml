@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Test & Build (Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # NOTE: Pin actions to full commit SHAs before production release.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Validate provider registry
+        run: npm run providers:check
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
+
+  docker:
+    name: Validate Docker Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # NOTE: Pin actions to full commit SHAs before production release.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image (no push)
+        env:
+          DOCKER_BUILDKIT: "1"
+        run: docker build --tag vega-streams:ci .

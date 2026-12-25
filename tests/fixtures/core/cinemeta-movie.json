@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "id": "tt0133093",
+    "type": "movie",
+    "name": "The Matrix",
+    "original_name": "The Matrix",
+    "year": "1999",
+    "releaseInfo": "1999-03-31",
+    "genres": ["Action", "Sci-Fi"],
+    "tags": ["cyberpunk", "classic"],
+    "description": "A computer hacker learns the truth about his reality.",
+    "poster": "https://images.metahub.space/poster/medium/tt0133093/img",
+    "background": "https://images.metahub.space/background/medium/tt0133093/img",
+    "tmdb_id": 603,
+    "videos": []
+  }
+}

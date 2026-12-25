@@ -1,0 +1,1164 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25",
+  "entries": [
+    {
+      "repository": "https://archive.org/developers/",
+      "ecosystem": "native",
+      "license": "GPL-3.0-or-later",
+      "status": "integrated-native",
+      "providerIds": [
+        "native.internet-archive"
+      ],
+      "reason": "Registered in src/providers/registry.ts (official public-domain/CC0 API, mock contract-tested; run npm run health:live to verify live reachability in your region).",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "https://images.nasa.gov",
+      "ecosystem": "native",
+      "license": "GPL-3.0-or-later",
+      "status": "integrated-native",
+      "providerIds": [
+        "native.nasa-images"
+      ],
+      "reason": "Registered in src/providers/registry.ts (official NASA Images API, mock contract-tested; run npm run health:live to verify live reachability in your region).",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "vega-org/plugins",
+      "ecosystem": "vega",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Five official self-hosted/personal plugins (NASA Video Archive, Jellyfin/Emby, Plex, WebDAV/Local Share, Internet Archive); no repo license file detected.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "46852eb7b8bfa3925dd61fc38f25c72923488f11"
+      }
+    },
+    {
+      "repository": "Zenda-Cross/vega-providers",
+      "ecosystem": "vega",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "No LICENSE file (legacy snapshots also carried embedded credentials and stale anti-bot cookies); vega-org/vega-providers redirects here. Separate manifest-nsfw.json is never fetched.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "2a789ab4924f2bddfd5cdbd5fc7d8525b6628f4b",
+        "legacyAprilSnapshot": "9c55d5a4c502e0159415096b175213ef71cbfea0"
+      }
+    },
+    {
+      "repository": "vega-org/vega-app",
+      "ecosystem": "vega",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Mobile client application (v6.0.1 live), not a provider source repository.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "124b885980c9e0c1b8a3503941bbe7abf0c9dd6f"
+      }
+    },
+    {
+      "repository": "vega-org/vega-desktop",
+      "ecosystem": "vega",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Desktop client application (v3.1.0 live), not a provider source repository.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "cecd7cd61fec59cff85d234d08cd5d2bfe65085e"
+      }
+    },
+    {
+      "repository": "vega-org/providers-template",
+      "ecosystem": "vega",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Provider authoring and build template, not a runnable provider archive.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "f0e4f3d31dfbb2f3225b0f913e694896c7e2018c"
+      }
+    },
+    {
+      "repository": "qweadsf/vega-stremio-addon",
+      "ecosystem": "stremio",
+      "license": "unknown",
+      "status": "excluded-unavailable",
+      "reason": "Old app fork with nested legacy add-on; only unique commit is a broken Vercel rewrite, and legacy loader uses unpinned Node vm execution. Target repo is rohan-js/vega-stremio-addon.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "771dfba0"
+      }
+    },
+    {
+      "repository": "qweadsf/cue-interview-copilot",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Unrelated tool, not a media provider repository.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "qweadsf/The-Log-Analyzer",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Unrelated tool, not a media provider repository.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "qweadsf/web-encryption-tool",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Unrelated tool, not a media provider repository.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "aslamktnesla-coder/1cinevood-",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-compiled-runtime",
+      "reason": "Old renamed CloudStream Android app snapshot (2025-08); requires compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "aslamktnesla-coder/CNCVerse-Cloud-Stream-Extension",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-compiled-runtime",
+      "reason": "Fork with ~24 Kotlin CloudStream extensions requiring compiled Android ART/CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "aslamktnesla-coder/nuvio-providers",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-credentials",
+      "reason": "GPL-3 fork of michat88/nuvio-providers (identical tip); 25/29 scripts embed 4 distinct API_KEY literals. Candidate only after sanitizing embedded keys.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "aslamktnesla-coder/TestPlugins",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Generic CloudStream test skeleton with no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "vkrml/multiscraper",
+      "ecosystem": "stremio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-credentials",
+      "reason": "GPL-3 fork of sagarchaulagai/multiscraper (27 JS scrapers); embeds hardcoded TMDB key and has no tests. Top GPL native-port candidate once key is replaced with env.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "85ca4b03"
+      }
+    },
+    {
+      "repository": "vkrml/ScarperApi",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Unlicensed Next.js scraper SaaS with Firebase/Neon auth and 22 endpoints; reference only.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "vkrml/Telegram-Stremio",
+      "ecosystem": "stremio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-out-of-scope",
+      "reason": "Links4U Archive rebrand that deletes Stremio routes; not a Stremio provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "vkrml/original-utilities",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Covers 10 original vkrml playlist/utility repos (Clone_Mongo, DB_Compass, DockerMaker, IPTV*, SPEC, UPLOADer); no license and not provider sources.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/vega-stremio-addon",
+      "ecosystem": "stremio",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Unmodified upstream fork with no unique provider value.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/vega-app",
+      "ecosystem": "vega",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Unmodified upstream mobile app fork with no unique provider value.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "webstreamr/webstreamr",
+      "ecosystem": "stremio",
+      "license": "MIT",
+      "status": "integrated-native",
+      "reason": "Ported VixSrc and RgShows cleanly under MIT attribution in src/providers/native/webstreamr.ts (no cheerio, no IP spoofing, mock contract-tested; run npm run health:live to verify live reachability). Public endpoint webstreamr.hayd.uk remains deprecated. VidSrc (random IP spoofing/cheerio) and FourKHDHub/HDHub4u (cheerio/multi-hop redirects) are excluded.",
+      "checkedAt": "2026-12-25",
+      "providerIds": [
+        "native.vixsrc",
+        "native.rgshows"
+      ],
+      "sourcePins": {
+        "commit": "720c9bb651a7a06a62f5f3636099b5cfb7506bcb"
+      }
+    },
+    {
+      "repository": "Gujjugaming2k/webstreamr",
+      "ecosystem": "stremio",
+      "license": "MIT",
+      "status": "excluded-unverified",
+      "reason": "MIT fork of archived webstreamr/webstreamr adding configured manifest VFlixPrime 0.58.7; public host deprecated, not ported yet.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/moviebox-addons-stremio",
+      "ecosystem": "stremio",
+      "license": "unknown",
+      "status": "excluded-no-license",
+      "reason": "Original TS Stremio addon; package.json declares MIT but no root GitHub LICENSE file exists, and no public manifest was found.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/SelfStream",
+      "ecosystem": "stremio",
+      "license": "ISC",
+      "status": "excluded-credentials",
+      "reason": "Fork of piholo/SelfStream (ISC in package.json, no GitHub LICENSE); embeds base64 TMDB key and public Vercel probe returned empty streams.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/Telegram-Stremio",
+      "ecosystem": "stremio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-credentials",
+      "reason": "Python/FastAPI Telegram streaming backend requiring bot credentials and payment operations; sidecar out of JS runtime scope.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/Telegram-Stremio_VFLIXPrime",
+      "ecosystem": "stremio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-credentials",
+      "reason": "Python/FastAPI Telegram streaming backend requiring bot credentials and payment operations.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/animestream-addon",
+      "ecosystem": "stremio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Unmodified fork of Zen0-99 repository with no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/hentaistream-addon",
+      "ecosystem": "stremio",
+      "license": "unknown",
+      "status": "excluded-adult",
+      "reason": "Explicit adult anime fork with tracked public .env; strictly excluded and quarantined.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/moviebox-api",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Unlicense Python wrapper for MovieBox metadata/downloads, not a JS provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/MoviesApi-scraper",
+      "ecosystem": "other",
+      "license": "ISC",
+      "status": "excluded-no-license",
+      "reason": "Old undocumented scraper package declaring ISC in package metadata with no GitHub license file.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/MediaVanced",
+      "ecosystem": "other",
+      "license": "Apache-2.0",
+      "status": "excluded-out-of-scope",
+      "reason": "Python parser collection; reference only, not a JS provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/vidsrc-api-js",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy VidSrc prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/vidsrc.ts",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy VidSrc prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/vidsrc_wasm",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy VidSrc prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/v1d5rc-pr0xy",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy proxy prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/proxy-vidsrc-me",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy proxy prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/auto_embed",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/stream_vid_src",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/hls-proxifier",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy HLS plumbing without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/nurlresolver-netlify",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Legacy resolver prototype without license; not a production provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/stremio-addon",
+      "ecosystem": "stremio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Fork of CodeyHarsh VidKing Puppeteer private addon with no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/letsstream2",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-credentials",
+      "reason": "Fork of chintan992 adding literal TMDB key to .env.example; rejected due to leaked credential.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/Stremio",
+      "ecosystem": "stremio",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "Shell launcher embeds apparent base64 Telegram bot token/channel and launches an adult addon; quarantined.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/site_scrap_mv",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-credentials",
+      "reason": "65 MB ops dump containing .enc blobs, token helpers and apparent hardcoded credentials; quarantined.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/VFlixWebP",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Opaque ZIP archive, not a source provider repository.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/TestPlayer",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "32-line player demo, not a provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gujjugaming2k/TS-JioTV",
+      "ecosystem": "other",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Old PHP JioTV grabber, not a JS VOD provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "vertex2029/vertex-providers",
+      "ecosystem": "vega",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Claimed auto-synced Vega mirror; unverified and no license for GPL reuse.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Hasan5858/vega-provider",
+      "ecosystem": "vega",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Personal Vega format fork; unverified and no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "unictoai/unictoos-apk",
+      "ecosystem": "directory",
+      "license": "unknown",
+      "status": "excluded-out-of-scope",
+      "reason": "Curated web index of manifests, not a provider source repository.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "recloudstream/cs-repos",
+      "ecosystem": "directory",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Python registry repos-db.json (40 entries); discovery directory only, no runnable providers.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "NuvioPlugin/All-in-One-Nuvio",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-obfuscated",
+      "reason": "No detected LICENSE despite README GPL claim; 51/66 bundles heavily _0x obfuscated.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "TheARCreactorGUY/Plugins",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "15 readable QuickJS-friendly JS bundles (v3.10.0), but no license file; clean-room or permission only.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "hihihihihiiray/nuvio-plugins",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-unverified",
+      "reason": "Archived GPL-3 repo (2026-09-12) with 18 readable plugins (some Buffer/Cheerio shims needed); not yet integrated or live-verified.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "D3adlyRocket/Hindi-Nuvio",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "14 entries (13 resolve, flixindia 404); readable local JS but no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "D3adlyRocket/Anime-Nuvio",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-obfuscated",
+      "reason": "No license, 9 entries (8 resolve, allanime broken path), and two obfuscated bundles.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "D3adlyRocket/Nuvio-TV",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "7 readable plugins, all redundant and unlicensed.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "D3adlyRocket/ShowboxTV",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-credentials",
+      "reason": "No license and fetches private tokens over plaintext HTTP from hardcoded LAN address (192.168.1.x:8080).",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "phisher98/phisher-nuvio-providers",
+      "ecosystem": "nuvio",
+      "license": "unknown",
+      "status": "excluded-unavailable",
+      "reason": "Repository returned HTTP 404.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "phisher98/nuvio-providers",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-unverified",
+      "reason": "GPL-3 fork of yoruix/nuvio-providers (last commit 2025-12-31, 25 legacy Node/RN-style plugins); stale and not integrated.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Abinanthankv/NuvioRepo",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-unverified",
+      "reason": "Archived GPL-3 repo (2026-03-05) with 10 readable esbuild CJS bundles needing Cheerio/axios shims; not integrated.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "saimuelbr/saimuel-nuvio-repo",
+      "ecosystem": "nuvio",
+      "license": "MIT",
+      "status": "excluded-obfuscated",
+      "reason": "All 4 providers are heavily _0x obfuscated despite MIT LICENSE.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "ptmy53/nuvio-ptmy53",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "294-row multi-origin aggregator with no license, live TV entries, opaque multi-origin links, and explicit adult rarefilm Erotik catalog.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "F0Rextasy/bigbullapp-cs",
+      "ecosystem": "nuvio",
+      "license": "MIT",
+      "status": "excluded-obfuscated",
+      "reason": "219-entry manifest (211 enabled), but sampled bundles use packed var _s=[[...]] obfuscation; separate live sports addon also excluded.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "NuvioPlugin/asura-providers",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-obfuscated",
+      "reason": "No license and all 17 providers are heavily obfuscated one-liners.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "phuanh004/direct-streams-providers",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "No GitHub LICENSE; README claims MIT while package declares GPL. FlyStream requires companion browser cookies.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "falsisdev/anthology",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-only",
+      "status": "excluded-unverified",
+      "reason": "33 active JS plugins (LICENSE is GPL-3.0-only; package/README claim MIT). Top GPL VOD sandbox/port candidate after excluding live Canlı TV; QuickJS sandbox prototype not yet wired or verified.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "935d259c12fcaadf2e221e14b98b98173a9432c3"
+      }
+    },
+    {
+      "repository": "falsisdev/anthology-vessel",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-only",
+      "status": "excluded-out-of-scope",
+      "reason": "34 Vessel-native TS plugins targeting external oxc/rquickjs SDK; typed reference only, not Nuvio runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Wiojelt/Nuvio-Addons",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "No detected LICENSE file (package says GPL3-only); cannot copy without clear license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "mo7AmMeD64/nuvio-plugins",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "No license, dormant (2026-11-05), Iraq-only focus and TMDB key material.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "niakw/NiakVIO",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-unverified",
+      "reason": "40 entries under GPL-3, but README reports 0 providers currently verified repaired end-to-end; Rarefilmm suspect brand requires SFW check.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "nathanael540/nuvio-fontes-ptbr-plugin",
+      "ecosystem": "nuvio",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-unavailable",
+      "reason": "Tombstone repo: sole commit removed all code, providers, manifests and history.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "adrianjael/pluggin-latino",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "No detected license, dormant (2026-05-05), Hermes-specific Promise bundles.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "manitux-app/nuvio-plugins",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "No license and manifest exposes Erotik adult catalog.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "manitux-app/nuvio-test-plugins",
+      "ecosystem": "nuvio",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "No license and exposes Erotik adult catalog.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "guilhermehanti/guirepo",
+      "ecosystem": "cloudstream",
+      "license": "AGPL-3.0-only",
+      "status": "excluded-compiled-runtime",
+      "reason": "33 native Kotlin .cs3 CloudStream extensions; AGPL-3.0-only is also incompatible with in-process GPL-3.0-or-later runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "NuvioTR/nuvio-tr-repos",
+      "ecosystem": "directory",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Directory index (repos.json), not a provider repository.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "akashdh11/sky-universe",
+      "ecosystem": "directory",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Meta index mega_repo.json listing 4 repos; directory only.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "a0dc58f"
+      }
+    },
+    {
+      "repository": "akashdh11/skystream-plugins",
+      "ecosystem": "skystream",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "4 JS + .sky bundles (4K HD, HDHub4U, Movies Drive, YTS); no license.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "6cf3f29"
+      }
+    },
+    {
+      "repository": "likhithkrishna1103-tech/Hindmovie",
+      "ecosystem": "skystream",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "23 mixed entries including Live Sports and YouTube; no license.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "5c94a2c"
+      }
+    },
+    {
+      "repository": "arranoust/MiraiExt-SkyStream",
+      "ecosystem": "skystream",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "6 JS + .sky entries including unmoderated Torrentio; Turnstile/geo issues and no license.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "cdd3b45"
+      }
+    },
+    {
+      "repository": "Skywave22/TJ-Plugins",
+      "ecosystem": "skystream",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "32 plain JS plugin.js entries (strongest SkyStream shape) but no license; not copyable.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "484b823"
+      }
+    },
+    {
+      "repository": "Dorian6005/sora-animeworld-module",
+      "ecosystem": "sora",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "2 bare JS Sora modules (AnimeWorld, Internet Archive); no license, reference only.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "fb28e80"
+      }
+    },
+    {
+      "repository": "alexrica/sora-modules",
+      "ecosystem": "sora",
+      "license": "unlicensed",
+      "status": "excluded-no-license",
+      "reason": "Single JKanime module + resolvers; no license and stale (2026-06-10).",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "31df608"
+      }
+    },
+    {
+      "repository": "sooti/sootio-stremio-addon",
+      "ecosystem": "federation",
+      "license": "MIT",
+      "status": "excluded-unmoderated",
+      "reason": "MIT Stremio addon v1.9.1 includes 7 debrid services and 14 torrent/usenet indexers; excluded from default under strict no-torrent/unmoderated policy.",
+      "checkedAt": "2026-12-25",
+      "sourcePins": {
+        "commit": "0787286"
+      }
+    },
+    {
+      "repository": "Mallyd11/mangayomi-anime-extensions",
+      "ecosystem": "mangayomi",
+      "license": "Apache-2.0",
+      "status": "excluded-unverified",
+      "reason": "Companion anime_index.json has 21 readable JS video rows (19 unflagged, 2 NSFW HentaiMama/Hanime); requires Mangayomi host API adapter and strict manual SFW audit.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Swakshan/mangayomi-swak-extensions",
+      "ecosystem": "mangayomi",
+      "license": "Apache-2.0",
+      "status": "excluded-unverified",
+      "reason": "15 readable JS anime rows, but NSFW flags are unreliable (Sudatchi unflagged here vs nsfw=1 in Aniyomi); requires dedicated host adapter and manual SFW audit.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "kashrtx/yomi-extensions",
+      "ecosystem": "mangayomi",
+      "license": "Apache-2.0",
+      "status": "excluded-unverified",
+      "reason": "Mixed Dart/JS repo (only 138 JS rows across manifests) with poor NSFW flagging; Dart rows are out of JS scope.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "m2k3a/mangayomi-extensions",
+      "ecosystem": "mangayomi",
+      "license": "unknown",
+      "status": "excluded-unavailable",
+      "reason": "Repository returned HTTP 404.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "miru-2-0/repo",
+      "ecosystem": "miru",
+      "license": "MIT",
+      "status": "excluded-unverified",
+      "reason": "16 bangumi JS extensions (all nsfw:false; sazkino missing declared license); requires dedicated Miru host adapter and per-extension SFW review.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Secozzi/aniyomi-extensions",
+      "ecosystem": "aniyomi",
+      "license": "Apache-2.0",
+      "status": "excluded-compiled-runtime",
+      "reason": "Signed Android APK distribution (3 extensions: Jellyfin, Stremio, Torbox); compiled Android runtime out of scope.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Sadwhy3/aniyomi-extensions",
+      "ecosystem": "aniyomi",
+      "license": "Apache-2.0",
+      "status": "excluded-compiled-runtime",
+      "reason": "217 legacy APK-only entries (41 nsfw=1); compiled Android runtime and adult content risk.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "punpunsx/aniyomi-extensions",
+      "ecosystem": "aniyomi",
+      "license": "Apache-2.0",
+      "status": "excluded-compiled-runtime",
+      "reason": "Stale 2024 fork of 217 APK-only entries (41 nsfw=1).",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Kholbi/aniyomiext",
+      "ecosystem": "aniyomi",
+      "license": "Apache-2.0",
+      "status": "excluded-compiled-runtime",
+      "reason": "214 APK-only entries (38 NSFW); compiled Android runtime and adult content risk.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "almightyhak/aniyomi-anime-repo",
+      "ecosystem": "aniyomi",
+      "license": "unknown",
+      "status": "excluded-unavailable",
+      "reason": "Repository returned HTTP 404.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Kohi-den/extensions-source",
+      "ecosystem": "aniyomi",
+      "license": "Apache-2.0",
+      "status": "excluded-compiled-runtime",
+      "reason": "Archived May 2026 Kotlin source for Android APKs; non-GitHub APK index unverified.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "schklom/tachi-ani-yomi-mihon-repos",
+      "ecosystem": "directory",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "README-only directory of Mihon/Aniyomi repositories; not executable.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "0mamiis/lanettirr",
+      "ecosystem": "other",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-out-of-scope",
+      "reason": "Self-hosted VOD/live/torrent/debrid platform requiring Node+Java+Android D8 and FFmpeg; not a drop-in JS provider.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "dtankdempsey2/Providra",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Android beta APK converter (Stremio/Nuvio to Syncler); not a provider archive.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "falsisdev/anthology-dav",
+      "ecosystem": "other",
+      "license": "unlicensed",
+      "status": "excluded-out-of-scope",
+      "reason": "Archived Go 1.24+ virtual WebDAV/HLS proxy; not JS.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "self-similarity/MegaRepo",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "1 .cs3 MegaProvider bootstrapper that bulk-adds all 40 cs-repos entries (transitive trust/adult risk); compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "dipender98/Indflix",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-compiled-runtime",
+      "reason": "2 compiled .cs3 CloudStream extensions; requires Android ART/CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "RVRBEAST76/allforu-repo",
+      "ecosystem": "cloudstream",
+      "license": "unknown",
+      "status": "excluded-no-license",
+      "reason": "50 builds-only .cs3 extensions under custom All Rights Reserved terms forbidding reuse; compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Faisal0786/Desi",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "43 builds-only .cs3 extensions, no detected LICENSE (README GPL claim), and default branch contains hidden unreferenced 18+.cs3.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "FlummoxGamer/FLUMMOX-Repo",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-compiled-runtime",
+      "reason": "2 compiled .cs3 Kotlin extensions (with telemetry claim); requires Android ART/CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "codegeasse1/codegeasse-cloudstream-repos",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "34 .cs3 extensions including 10 tagged NSFW; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "codegeasse1/hikari-extensions",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "205 Hikari records (96 .hiki + 109 .cs3) explicitly adult-heavy (cam/porn/hentai); custom runtime and no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "aslafy-z/cloudstream-plugins",
+      "ecosystem": "cloudstream",
+      "license": "MIT",
+      "status": "excluded-compiled-runtime",
+      "reason": "8 compiled .cs3 French replay plugins (Widevine/Chromecast); requires Android CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Gian-Fr/ItalianProvider",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-compiled-runtime",
+      "reason": "2 published .cs3 extensions (many dormant modules); requires Android CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "DieGon7771/ItaliaInStreaming",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "25 compiled .cs3 Kotlin extensions; no detected LICENSE file (README GPL claim).",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "CakesTwix/cloudstream-extensions-uk",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-adult",
+      "reason": "22 compiled .cs3 Ukrainian extensions including HentaiUkrProvider (NSFW).",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Bnyro/GermanProviders",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "25 compiled .cs3 Kotlin extensions; no detected LICENSE file (README GPL claim).",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "TeKuma25/IndoStream",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "27 builds-only .cs3 extensions including Minioppai/Nekopoi adult entries; no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Mamun015/mamun015-cloudstream-bdix",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-compiled-runtime",
+      "reason": "6 compiled .cs3 BDIX local-network-only extensions; requires Android CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "animesfhd/cloudstream-extensions",
+      "ecosystem": "cloudstream",
+      "license": "MIT",
+      "status": "excluded-compiled-runtime",
+      "reason": "1 compiled .cs3 extension; requires Android CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "sagemoon1996/cloudstream-repo",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "7 compiled .cs3 extensions; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "kotlinsyd/plaviohd",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "46 compiled .cs3 extensions; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "sealinwater/north",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-credentials",
+      "reason": "Private tracker .cs3 requiring UNIT3D token/credentials, TorrServer/auto-seeding and stealth proxy.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "CranberrySoup/AniyomiCompatExtension",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "1 .cs3 wrapper downloading debug APK/Aniyomi extensions; nested Android-only supply chain.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "Wiojelt/TurkSinema",
+      "ecosystem": "cloudstream",
+      "license": "GPL-3.0-or-later",
+      "status": "excluded-compiled-runtime",
+      "reason": "118 unique compiled .cs3 rows (68 status 1, 50 status 3); requires Android CloudStream runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "mo7AmMeD64/cs-ar",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "36 compiled .cs3 extensions; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "ExtremeBoyGG/nonton-indo",
+      "ecosystem": "cloudstream",
+      "license": "MIT",
+      "status": "excluded-adult",
+      "reason": "20 compiled .cs3 rows including unflagged adult Nekopoi/Hanime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "HatsuneMikuUwU/AnimeX",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "17 compiled .cs3 rows including NSFW-marked NekopoiProvider; no license.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "lawlietbr/lietrepo",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "12 compiled .cs3 pt-br rows; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "manitux-app/cs-plugins",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "9 builds-only Turkish .cs3 rows; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "tOntOnbOuLii/GramFlix",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-credentials",
+      "reason": "24 compiled .cs3 rows plus *_auth.json credential-like files and adult-suspect AfterDarkGF entry.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "redowan99/Redowan-CloudStream",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "14 unique compiled .cs3 rows including 5 NSFW tvTypes mixed with mainstream.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "salmanbappi/cloudstream-extensions",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "3 stale status-3 BDIX .cs3 rows; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "byimam2nd/oce",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-compiled-runtime",
+      "reason": "9 builds-only .cs3 artifacts; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "admknight/CloudstreamExtensions",
+      "ecosystem": "cloudstream",
+      "license": "unlicensed",
+      "status": "excluded-adult",
+      "reason": "543-row mirrored opaque mega-repo with 82 NSFW tokens; no license and compiled Android runtime.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "streamcraftlabs/cloudstream-plugin",
+      "ecosystem": "cloudstream",
+      "license": "unknown",
+      "status": "excluded-unverified",
+      "reason": "Discovery-only target; not GitHub-verified or contacted.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "techtanic/SkillShare-Repo",
+      "ecosystem": "cloudstream",
+      "license": "unknown",
+      "status": "excluded-unverified",
+      "reason": "Discovery-only target; not GitHub-verified or contacted.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "errorcode26/Ayu-CloudStream-Games",
+      "ecosystem": "cloudstream",
+      "license": "unknown",
+      "status": "excluded-unverified",
+      "reason": "Discovery-only target; not GitHub-verified or contacted.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "cs.eclipsia.dpdns.org",
+      "ecosystem": "cloudstream",
+      "license": "unknown",
+      "status": "excluded-unverified",
+      "reason": "Off-GitHub discovery target; not contacted.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "disroot/FStream",
+      "ecosystem": "cloudstream",
+      "license": "unknown",
+      "status": "excluded-unverified",
+      "reason": "Off-GitHub discovery target (Disroot); not contacted.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "repository": "gitlab/tearrs-vietnamese",
+      "ecosystem": "cloudstream",
+      "license": "unknown",
+      "status": "excluded-unverified",
+      "reason": "Off-GitHub discovery target (GitLab); not contacted.",
+      "checkedAt": "2026-12-25"
+    }
+  ]
+}

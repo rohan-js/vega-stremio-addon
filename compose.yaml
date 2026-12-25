@@ -1,0 +1,33 @@
+services:
+  vega-streams:
+    build: .
+    image: vega-streams:2.0.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7000:7000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "7000"
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:7000}
+    volumes:
+      - vega-health:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    cpus: 1.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  vega-health:

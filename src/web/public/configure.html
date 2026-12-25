@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070a10">
+  <meta name="description" content="Configure your self-hosted Vega Streams Stremio add-on: choose available SFW providers, tune quality and pacing, and generate a signed install link.">
+  <title>Configure — Vega Streams</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body data-page="configure">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Vega Streams — home">
+        <img src="/assets/logo.svg" alt="" width="42" height="42">
+        <span class="brand-word" aria-hidden="true"><span class="brand-name">VEGA</span><span class="brand-sub">STREAMS</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/configure" aria-current="page">Configure</a>
+        <a class="nav-link" href="/status">Status</a>
+      </nav>
+      <a class="button button-primary button-small nav-cta" href="#install">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+        <span>Install</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero--configure" aria-labelledby="configure-title">
+      <div class="page-hero-backdrop" aria-hidden="true"></div>
+      <div class="container page-hero-grid">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Configurator</p>
+          <h1 id="configure-title">Build your <em>signal.</em></h1>
+          <p class="lead">Pick the sources worth your time and decide how Vega should rank them. Only providers available on this instance are shown, with their live health.</p>
+        </div>
+        <ol class="journey" aria-label="How configuration works">
+          <li class="journey-step">
+            <span class="journey-num">01</span>
+            <span class="journey-copy"><strong>Choose sources</strong><small data-journey-sources>Loading index…</small></span>
+          </li>
+          <li class="journey-step">
+            <span class="journey-num">02</span>
+            <span class="journey-copy"><strong>Tune the signal</strong><small data-journey-prefs>Balanced · 40 results</small></span>
+          </li>
+          <li class="journey-step">
+            <span class="journey-num">03</span>
+            <span class="journey-copy"><strong>Install in Stremio</strong><small data-journey-install>Not generated yet</small></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section config-section" aria-label="Add-on configuration">
+      <div class="container config-workspace">
+        <div class="config-main">
+          <section class="config-block" id="sources" aria-labelledby="sources-title">
+            <header class="block-head">
+              <span class="block-number" aria-hidden="true">01</span>
+              <div class="block-heading">
+                <p class="block-kicker">Curate the signal</p>
+                <h2 id="sources-title">Choose your sources</h2>
+                <p>Only reviewed providers available on this instance appear below. Health badges come straight from the server's latest reading.</p>
+              </div>
+            </header>
+            <div class="block-body">
+              <div class="provider-state provider-state--loading" id="providers-loading" role="status">
+                <span class="orbit-loader" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+                    <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-opacity=".16"/>
+                    <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="34 100" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+                    <path d="M24 14c1.3 6.3 3.4 8.4 9.7 9.7-6.3 1.3-8.4 3.4-9.7 9.7-1.3-6.3-3.4-8.4-9.7-9.7 6.3-1.3 8.4-3.4 9.7-9.7Z" fill="#edc77c"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Reading the provider index…</h3>
+                  <p>Checking which reviewed sources are available here.</p>
+                </div>
+              </div>
+
+              <div class="provider-state provider-state--error" id="providers-error" hidden role="alert">
+                <span class="state-icon state-icon--warn" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2v.2"/></svg>
+                </span>
+                <div>
+                  <h3>We couldn't load the source index.</h3>
+                  <p data-providers-error-text>This Vega instance didn't answer. Check that the server is running, then try again.</p>
+                  <button class="button button-secondary button-small" type="button" data-providers-retry>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.35M20 5v6h-6"/></svg>
+                    Try again
+                  </button>
+                </div>
+              </div>
+
+              <div class="provider-state provider-state--empty" id="providers-empty" hidden>
+                <span class="state-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/></svg>
+                </span>
+                <div>
+                  <h3 data-empty-title>No sources are available right now.</h3>
+                  <p data-empty-text>There are no ready providers on this instance yet. You can still set preferences and come back after the server has one.</p>
+                  <button class="button button-secondary button-small" type="button" data-providers-retry>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.35M20 5v6h-6"/></svg>
+                    Refresh index
+                  </button>
+                </div>
+              </div>
+
+              <div id="providers-content" hidden>
+                <div class="provider-toolbar">
+                  <div class="search-field">
+                    <label class="sr-only" for="provider-search">Search providers</label>
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+                    <input id="provider-search" type="search" placeholder="Search sources, languages, capabilities…" autocomplete="off" spellcheck="false">
+                    <button class="search-clear" type="button" data-clear-search aria-label="Clear search" hidden>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                  </div>
+                  <div class="filter-grid">
+                    <div class="field-inline">
+                      <label for="filter-ecosystem">Ecosystem</label>
+                      <span class="select-wrap">
+                        <select id="filter-ecosystem"><option value="all">All ecosystems</option></select>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </div>
+                    <div class="field-inline">
+                      <label for="filter-language">Language</label>
+                      <span class="select-wrap">
+                        <select id="filter-language"><option value="all">All languages</option></select>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </div>
+                    <div class="field-inline">
+                      <label for="filter-region">Region</label>
+                      <span class="select-wrap">
+                        <select id="filter-region"><option value="all">All regions</option></select>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </div>
+                    <div class="field-inline">
+                      <label for="filter-group">Group by</label>
+                      <span class="select-wrap">
+                        <select id="filter-group">
+                          <option value="ecosystem">Ecosystem</option>
+                          <option value="language">Language</option>
+                          <option value="region">Region</option>
+                        </select>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="selection-bar">
+                    <p class="selection-summary" aria-live="polite"><strong data-selected-count>0</strong> of <span data-available-count>0</span> sources selected<span class="selection-visible" data-visible-note></span></p>
+                    <div class="selection-actions">
+                      <button class="button button-tiny button-secondary" type="button" data-select-all>Select all</button>
+                      <button class="button button-tiny button-ghost" type="button" data-clear-selection>Clear</button>
+                      <span class="action-divider" aria-hidden="true"></span>
+                      <button class="button button-tiny button-ghost" type="button" data-reset-all title="Restore the default configuration" aria-label="Reset everything to defaults">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.6 15a8 8 0 1 0 .9-8.3L4 10"/></svg>
+                        Reset
+                      </button>
+                      <button class="icon-button icon-button--small" type="button" data-providers-refresh aria-label="Refresh provider list" title="Refresh provider list">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.35M20 5v6h-6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="inline-error" id="providers-inline-error" hidden role="status">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2v.2"/></svg>
+                    <span data-providers-inline-error-text>Couldn't refresh the index. Showing the last known list.</span>
+                    <button class="text-button" type="button" data-providers-retry>Retry</button>
+                  </div>
+                </div>
+                <p class="hidden-note" data-hidden-note hidden></p>
+                <div class="provider-groups" id="provider-groups"></div>
+                <div class="empty-filter-state" id="empty-filter-state" hidden>
+                  <span class="state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2M8.5 10.8h4.6"/></svg>
+                  </span>
+                  <div>
+                    <h3>No sources match that view.</h3>
+                    <p>Try a different search or loosen one of the filters.</p>
+                    <button class="button button-secondary button-small" type="button" data-clear-filters>Clear search &amp; filters</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="config-block" id="preferences" aria-labelledby="preferences-title">
+            <header class="block-head">
+              <span class="block-number" aria-hidden="true">02</span>
+              <div class="block-heading">
+                <p class="block-kicker">Set the pace</p>
+                <h2 id="preferences-title">Tune your signal</h2>
+                <p>These choices travel inside your install link. Nothing is saved to an account, and you can change them whenever you like.</p>
+              </div>
+            </header>
+            <div class="block-body">
+              <div class="pref-grid">
+                <fieldset class="form-group form-group--full">
+                  <legend class="form-label">Search pace</legend>
+                  <p class="form-help" id="mode-help">How broadly Vega should query your selected sources for each title.</p>
+                  <div class="segmented">
+                    <label class="segment">
+                      <input class="sr-only" type="radio" name="mode" value="fast">
+                      <span class="segment-name">Fast</span>
+                      <span class="segment-note">Quick sweep</span>
+                    </label>
+                    <label class="segment">
+                      <input class="sr-only" type="radio" name="mode" value="balanced" checked>
+                      <span class="segment-name">Balanced</span>
+                      <span class="segment-note">Best all-rounder</span>
+                    </label>
+                    <label class="segment">
+                      <input class="sr-only" type="radio" name="mode" value="deep">
+                      <span class="segment-name">Deep</span>
+                      <span class="segment-note">Widest net</span>
+                    </label>
+                  </div>
+                  <p class="mode-description" id="mode-description">The default middle path: broad coverage of the strongest sources within a sensible time budget.</p>
+                </fieldset>
+
+                <div class="form-group">
+                  <div class="label-row">
+                    <label class="form-label" for="max-results">Max results</label>
+                    <output class="value-badge" for="max-results" id="max-results-value">40</output>
+                  </div>
+                  <div class="range-wrap">
+                    <input class="range" type="range" id="max-results" name="maxResults" min="5" max="100" step="1" value="40" aria-describedby="max-results-help">
+                    <div class="range-marks" aria-hidden="true">
+                      <span style="--at:0">5</span>
+                      <span style="--at:36.84">40</span>
+                      <span style="--at:68.42">70</span>
+                      <span style="--at:100">100</span>
+                    </div>
+                  </div>
+                  <p class="form-help" id="max-results-help">The most streams Stremio receives per title. Your server may enforce a lower ceiling.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="sort">Rank results by</label>
+                  <span class="select-wrap select-wrap--field">
+                    <select id="sort" name="sort" aria-describedby="sort-help">
+                      <option value="quality">Quality first</option>
+                      <option value="reliability">Reliability first</option>
+                      <option value="provider">Provider order</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                  <p class="form-help" id="sort-help">Higher resolutions rise to the top, with healthier sources winning ties.</p>
+                </div>
+
+                <fieldset class="form-group form-group--full">
+                  <legend class="legend-row">
+                    <span class="form-label">Picture quality</span>
+                    <span class="form-counter" data-quality-count>8 of 8 selected</span>
+                  </legend>
+                  <div class="chip-group" id="quality-chips">
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="2160p" checked><span>2160p</span></label>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="1440p" checked><span>1440p</span></label>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="1080p" checked><span>1080p</span></label>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="720p" checked><span>720p</span></label>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="480p" checked><span>480p</span></label>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="360p" checked><span>360p</span></label>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="240p" checked><span>240p</span></label>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="quality" value="auto" checked><span>Auto</span></label>
+                  </div>
+                  <p class="form-help">Keep every resolution in play, or narrow the list to the picture sizes you actually use. Auto keeps adaptive sources eligible.</p>
+                  <p class="field-error" id="quality-error" role="alert" hidden>Select at least one quality to continue.</p>
+                </fieldset>
+
+                <fieldset class="form-group form-group--full">
+                  <legend class="legend-row">
+                    <span class="form-label">Preferred languages</span>
+                    <span class="form-counter" data-language-count>1 of 10 max</span>
+                  </legend>
+                  <div class="chip-group chip-group--languages" id="language-chips" data-language-chips>
+                    <label class="chip"><input class="sr-only" type="checkbox" name="preferred-language" value="en" checked><span>English</span></label>
+                  </div>
+                  <p class="form-help" id="language-help">Matching audio and subtitle tracks get a small lift in the ranking. Options come from your available sources. Choose up to 10.</p>
+                  <p class="field-error" id="language-error" role="alert" hidden>Choose up to 10 preferred languages.</p>
+                </fieldset>
+
+                <div class="toggle-grid form-group--full">
+                  <label class="toggle-card">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Fetch subtitles</span>
+                      <span class="toggle-help" id="subtitles-help">Let Vega serve embedded and supplementary subtitle tracks for streams.</span>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="subtitles" name="subtitles" role="switch" checked aria-label="Fetch subtitles" aria-describedby="subtitles-help">
+                      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    </span>
+                  </label>
+                  <label class="toggle-card">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Signed media proxy</span>
+                      <span class="toggle-help" id="proxy-help">Relay header-dependent streams through this instance with short-lived, signed playback URLs.</span>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="proxy" name="proxy" role="switch" checked aria-label="Signed media proxy" aria-describedby="proxy-help">
+                      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="config-sidebar" aria-label="Configuration summary">
+          <div class="summary-card">
+            <div class="summary-head">
+              <p class="panel-kicker">Your configuration</p>
+              <span class="summary-badge" data-summary-badge data-tone="neutral">Loading index</span>
+            </div>
+            <h2 class="summary-title">One add-on, <em>your</em> way.</h2>
+            <dl class="summary-list">
+              <div><dt>Sources</dt><dd data-summary-sources>—</dd></div>
+              <div><dt>Pace</dt><dd data-summary-mode>Balanced</dd></div>
+              <div><dt>Max results</dt><dd data-summary-results>40</dd></div>
+              <div><dt>Qualities</dt><dd data-summary-qualities>All 8 qualities</dd></div>
+              <div><dt>Rank by</dt><dd data-summary-sort>Quality first</dd></div>
+              <div><dt>Languages</dt><dd data-summary-languages>English</dd></div>
+              <div><dt>Subtitles</dt><dd data-summary-subtitles>On</dd></div>
+              <div><dt>Signed proxy</dt><dd data-summary-proxy>On</dd></div>
+            </dl>
+            <button class="button button-primary button-lg button-block" type="button" data-generate disabled>
+              <span class="spinner" aria-hidden="true" hidden></span>
+              <span data-generate-label>Generate install link</span>
+              <svg class="generate-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <p class="summary-hint" data-generate-hint>Waiting for the provider index…</p>
+            <div class="summary-error" data-generate-error hidden role="alert">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2v.2"/></svg>
+              <span data-generate-error-text></span>
+            </div>
+            <p class="summary-privacy">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.8v1.6"/></svg>
+              <span>Your choices live inside the signed link, not in an account.</span>
+            </p>
+          </div>
+          <div class="sidebar-note">
+            <span class="sidebar-note-star" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2c.8 6.5 3.5 9.2 10 10-6.5.8-9.2 3.5-10 10-.8-6.5-3.5-9.2-10-10 6.5-.8 9.2-3.5 10-10Z"/></svg>
+            </span>
+            <p><strong>A small tip:</strong> the fastest way to a calmer library is usually <em>Balanced</em> mode with 1080p and above. You can always generate another link later.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section install-section" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="install-panel">
+          <header class="install-head">
+            <div>
+              <p class="eyebrow">03 / Install</p>
+              <h2 class="section-title" id="install-title" tabindex="-1">Take your signal to <em>Stremio.</em></h2>
+              <p class="lead" data-install-lead>Generate your install link, then choose the route that fits your device. There is nothing to download from us.</p>
+            </div>
+            <div class="install-status" data-install-status data-tone="idle">
+              <span class="status-pip" aria-hidden="true"></span>
+              <span data-install-status-text>Waiting for your settings</span>
+            </div>
+          </header>
+
+          <div class="install-grid">
+            <div class="install-main">
+              <div class="install-empty" id="install-empty">
+                <div class="empty-scope" aria-hidden="true">
+                  <svg viewBox="0 0 140 140" width="132" height="132" fill="none">
+                    <circle cx="70" cy="70" r="56" stroke="#edc77c" stroke-opacity=".18"/>
+                    <circle cx="70" cy="70" r="42" stroke="#edc77c" stroke-opacity=".28" stroke-dasharray="2 7"/>
+                    <ellipse cx="70" cy="70" rx="62" ry="23" transform="rotate(-28 70 70)" stroke="#edc77c" stroke-opacity=".42"/>
+                    <circle cx="108" cy="38" r="3" fill="#75d7c1"/>
+                    <path d="M70 30c2.6 27.5 14 38.9 41.5 41.5C84 74 72.6 85.4 70 113 67.4 85.4 56 74 28.5 71.5 56 68.9 67.4 57.5 70 30Z" fill="#edc77c"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Your install links will land here.</h3>
+                  <p>Pick your sources and tune the signal, then press <strong>Generate install link</strong>. Your links will appear in this spot, ready for Stremio.</p>
+                  <ul class="install-tips">
+                    <li><span aria-hidden="true">1</span> Select at least one available source.</li>
+                    <li><span aria-hidden="true">2</span> Keep at least one quality selected.</li>
+                    <li><span aria-hidden="true">3</span> Generate, copy, or open directly in Stremio.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="install-result" id="install-result" hidden>
+                <div class="stale-notice" data-stale-notice hidden role="status">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2v.2"/></svg>
+                  <span>Your settings changed after these links were made. Regenerate to apply them.</span>
+                </div>
+                <div class="result-heading">
+                  <span class="result-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.6L19 6.8"/></svg>
+                  </span>
+                  <div>
+                    <h3>Your add-on is ready.</h3>
+                    <p data-result-summary></p>
+                  </div>
+                </div>
+                <div class="install-actions">
+                  <a class="button button-primary button-lg" data-stremio-link href="#install" aria-label="Install Vega Streams in the Stremio app">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.2"/><path d="M8 21h8M12 17v4M10 8.5l4 2.2-4 2.2v-4.4Z"/></svg>
+                    <span>Install in Stremio</span>
+                  </a>
+                  <a class="button button-secondary button-lg" data-web-link href="#install" target="_blank" rel="noopener noreferrer" aria-label="Open Vega Streams install page in Stremio Web in a new tab">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                    <span>Open in Stremio Web</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+                  </a>
+                </div>
+                <div class="url-list">
+                  <div class="url-row">
+                    <div class="url-meta">
+                      <span class="url-label">Manifest URL</span>
+                      <span class="url-use">For manual install</span>
+                    </div>
+                    <div class="url-value">
+                      <code data-manifest-url></code>
+                      <button class="copy-button" type="button" data-copy="manifestUrl" aria-label="Copy manifest URL">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="url-row">
+                    <div class="url-meta">
+                      <span class="url-label">Stremio protocol link</span>
+                      <span class="url-use">Shown without its stremio:// prefix</span>
+                    </div>
+                    <div class="url-value">
+                      <code data-stremio-url></code>
+                      <button class="copy-button" type="button" data-copy="stremioUrl" aria-label="Copy full Stremio protocol link">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="url-row">
+                    <div class="url-meta">
+                      <span class="url-label">Stremio Web link</span>
+                      <span class="url-use">Opens web.stremio.com in a new tab</span>
+                    </div>
+                    <div class="url-value">
+                      <code data-web-url></code>
+                      <button class="copy-button" type="button" data-copy="webUrl" aria-label="Copy Stremio Web install URL">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <p class="result-foot">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.3 2.8 7.7 7 9.8 4.2-2.1 7-5.5 7-9.8V6l-7-3Z"/></svg>
+                  <span>These links encode your choices. Keep them to yourself, or share only with people you trust.</span>
+                </p>
+              </div>
+            </div>
+
+            <aside class="quickstart" aria-labelledby="quickstart-title">
+              <div class="quickstart-head">
+                <p class="eyebrow eyebrow--plain">Local quick start</p>
+                <span class="quickstart-badge">Self-hosted</span>
+              </div>
+              <h3 id="quickstart-title">Running Vega on this machine?</h3>
+              <p>Keep this server up, then bring your add-on into Stremio with the generated link.</p>
+              <ol class="quickstart-steps">
+                <li>
+                  <span class="quickstart-num" aria-hidden="true">1</span>
+                  <div class="quickstart-step-copy">
+                    <strong>Start from the project folder</strong>
+                    <div class="code-block">
+                      <code>npm install &amp;&amp; npm run build<br>npm start</code>
+                      <button class="copy-button copy-button--code" type="button" data-copy="quickstartCommand" aria-label="Copy local start commands">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <span class="quickstart-num" aria-hidden="true">2</span>
+                  <div class="quickstart-step-copy">
+                    <strong>Open this configurator</strong>
+                    <div class="code-block">
+                      <code data-quickstart-configure>http://127.0.0.1:7000/configure</code>
+                      <button class="copy-button copy-button--code" type="button" data-copy="configureUrl" aria-label="Copy this configurator's URL">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        <span class="copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <span class="quickstart-num" aria-hidden="true">3</span>
+                  <div class="quickstart-step-copy">
+                    <strong>Install in Stremio</strong>
+                    <p>Use <em>Install in Stremio</em> on this device, or paste the manifest URL into Stremio's add-on search on another device.</p>
+                  </div>
+                </li>
+              </ol>
+              <p class="quickstart-note">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.2"/></svg>
+                <span>On a phone or another computer, replace <code>127.0.0.1</code> with this machine's LAN address or your public URL. Both devices need to reach the same Vega server.</span>
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Vega Streams — home">
+          <img src="/assets/logo.svg" alt="" width="36" height="36">
+          <span class="brand-word" aria-hidden="true"><span class="brand-name">VEGA</span><span class="brand-sub">STREAMS</span></span>
+        </a>
+        <p>A calmer front door to your Stremio library. Open-source, self-hosted, and SFW by design.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h2 class="footer-title">Explore</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/configure">Configure</a></li>
+          <li><a href="/status">Network status</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-title">Principles</h2>
+        <ul class="footer-plain">
+          <li>Strictly SFW sources</li>
+          <li>No remote code execution</li>
+          <li>Signed media proxy</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">This instance</h2>
+        <ul class="footer-plain">
+          <li>Self-hosted by design</li>
+          <li>No analytics or cookies</li>
+          <li>Local assets only</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Vega Streams. Built for Stremio.</p>
+      <p class="footer-signal"><span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Signal over noise.</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" role="status" aria-live="polite" data-announcer></div>
+</body>
+</html>

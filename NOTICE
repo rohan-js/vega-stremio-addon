@@ -1,0 +1,12 @@
+Vega Streams
+Copyright (C) 2026 rohan-js contributors
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
+
+Provider implementations and adapters carry their own provenance records
+under config/provider-ledger.json. Only work whose license is compatible
+with GPL-3.0-or-later is incorporated. Upstream copyright notices and
+license texts are retained in THIRD_PARTY_NOTICES.md.

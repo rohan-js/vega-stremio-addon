@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="vega-logo-title">
+  <title id="vega-logo-title">Vega Streams</title>
+  <defs>
+    <radialGradient id="vega-logo-star" cx="46%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#fff3d4"/>
+      <stop offset=".44" stop-color="#f2cf88"/>
+      <stop offset="1" stop-color="#c18d3f"/>
+    </radialGradient>
+    <linearGradient id="vega-logo-rim" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3a465b"/>
+      <stop offset=".5" stop-color="#161f2e"/>
+      <stop offset="1" stop-color="#283347"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="18" fill="#0b111b"/>
+  <rect x="2.25" y="2.25" width="59.5" height="59.5" rx="17.25" fill="none" stroke="url(#vega-logo-rim)" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="23.5" fill="none" stroke="#edc77c" stroke-opacity=".18"/>
+  <ellipse cx="32" cy="32" rx="27" ry="10.5" transform="rotate(-32 32 32)" fill="none" stroke="#edc77c" stroke-opacity=".42" stroke-width="1.1"/>
+  <circle cx="54" cy="17.5" r="2.1" fill="#75d7c1"/>
+  <circle cx="10.6" cy="45.5" r="1.4" fill="#edc77c" fill-opacity=".85"/>
+  <path d="M32 8.5c2.1 14.5 7.5 20 22.2 22.2C39.5 32.8 34.1 38.3 32 52.8 29.9 38.3 24.5 32.8 9.8 30.7 24.5 28.5 29.9 23 32 8.5Z" fill="url(#vega-logo-star)"/>
+  <path d="M32 22.5c.8 5.9 3.1 8.2 9 9-5.9.8-8.2 3.1-9 9-.8-5.9-3.1-8.2-9-9 5.9-.8 8.2-3.1 9-9Z" fill="#fff8e8" fill-opacity=".9" transform="rotate(45 32 32)"/>
+</svg>

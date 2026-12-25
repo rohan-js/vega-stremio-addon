@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: vega-streams
+    runtime: docker
+    plan: starter
+    healthCheckPath: /readyz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: APP_SECRET
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false
+      - key: ENABLE_ACTIVE_HEALTH
+        value: "true"
+      - key: MAX_CONCURRENT_PROVIDERS
+        value: "12"

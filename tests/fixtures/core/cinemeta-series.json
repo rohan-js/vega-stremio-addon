@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "id": "tt0903747",
+    "type": "series",
+    "name": "Breaking Bad",
+    "original_name": "Breaking Bad",
+    "year": 2008,
+    "releaseInfo": "2008–2013",
+    "genres": ["Crime", "Drama", "Thriller"],
+    "tags": ["antihero", "chemistry"],
+    "description": "A chemistry teacher turned methamphetamine manufacturer partners with a former student.",
+    "poster": "https://images.metahub.space/poster/medium/tt0903747/img",
+    "background": "https://images.metahub.space/background/medium/tt0903747/img",
+    "tmdb_id": "1396",
+    "videos": [
+      { "season": 1, "episode": 1, "title": "Pilot" },
+      { "season": 1, "episode": 2, "title": "Cat's in the Bag..." },
+      { "season": "2", "episode": "1", "title": "Seven Thirty-Seven" }
+    ]
+  }
+}
