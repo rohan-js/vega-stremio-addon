@@ -1,187 +1,144 @@
-# AGENTS.md — Vega Streams Continuation Guide
+# AGENTS.md — Vega Streams Operating Contract & Continuation Guide
 
-**Read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) completely before doing anything.** It contains the full original-workspace audit, user decisions, all provider research, the exact current implementation and known defects. This file is the operating contract for any agent continuing the work.
+**Last updated:** 2026-12-26 (IST)  
+**Repository:** `C:\Users\jayar\Downloads\vega\vega-stremio-addon`  
+**GitHub remote:** `https://github.com/rohan-js/vega-stremio-addon.git` (`main` @ `e3bbcc7`, clean working tree, 83 tracked files)  
+**Read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) completely before making non-trivial changes.** It holds the complete project history, every bug fixed, full upstream audits (`webstreamr/webstreamr`, `sagarchaulagai/multiscraper`, `falsisdev/anthology`), live health results, deployment notes, and the remaining candidate pool.
 
-## 1. Mission
+---
 
-Finish **Vega Streams**, a standalone, strictly SFW Stremio add-on, in this single repository:
+## 1. Current State (Summary)
 
-- GPL-3.0-or-later.
-- Node 24 LTS / strict TypeScript / Fastify / Docker-first primary hosting on VPS, Render or Railway.
-- Target GitHub repo: **`rohan-js/vega-stremio-addon`** (authenticated `gh` account `rohan-js`, admin/push true).
-- One local folder after completion: `C:\Users\jayar\Downloads\vega\vega-stremio-addon`.
-- Maximum *eligible* provider coverage across readable, SFW, license-compatible JavaScript ecosystems; native Stremio federation only for curated safe targets.
-- No adult/NSFW/hentai/erotica content, no unmoderated torrent/live feeds. Strict provider allowlist and SFW gate cannot be disabled by users.
+Vega Streams **v2.0.0** (`org.vega.stremio.addon`) is a **complete, verified, pushed clean-room rewrite** on Node.js 24 LTS / strict TypeScript / Fastify 5 / `GPL-3.0-or-later`.
 
-**The previous agent was told to stop mid-implementation.** There are no active subagents to rely on. This repo has zero commits, is untracked, unverified in places, and must be stabilized before adding scope.
+- **Git:** Two clean commits on orphan `main` (legacy credential-bearing history was completely replaced via `--force-with-lease`):
+  - `644b671` (`644b6716c0d5e767f1f3e9e498014ed58709b2ea`) — `feat: Vega Streams v2.0.0 clean-room rewrite` (79 files)
+  - `e3bbcc7` — `feat: add multiscraper provider, QuickJS adapter, and tmdbId health probe` (11 files changed)
+- **Workspace root:** `C:\Users\jayar\Downloads\vega` now contains **only** `vega-stremio-addon` (the 4 legacy sibling folders `vega-app`, `vega stremio`, `vega stremio addon`, and `vega stremio codex` were deleted after remote verification).
+- **Verified offline gates (all EXIT 0 at `e3bbcc7`):**
+  - `npm run ledger:generate` — 137 audited entries (`integrated-native: 4` rows / 5 providers)
+  - `npm run typecheck` — 0 errors across `src/`, `tests/`, `scripts/`, `vitest.config.ts`
+  - `npm run lint` — 0 errors, 0 warnings (`no-eval`, `no-new-func`)
+  - `npm test` — **21/21 test files, 509/509 tests passing** (0 live Internet, 0 `it.fails`)
+  - `npm run build` — `dist/` compiled + `src/web/public` copied to `dist/web/public`
+  - `npm run providers:check` — 5 registered native providers passed
+  - `npm audit --omit=dev` — **0 vulnerabilities** (unused `cheerio` removed)
+- **Compiled server smoke test (`dist/server.js`):** All 14 GET endpoints (`200`), `POST /api/config` (`v1.*` signed token), signed manifest (`200`), `/metrics` (`401` unauth / `200` with Bearer token), `/readyz` (`200`).
+- **Live health check (`npm run health:live`, region `global`, `2026-12-25T07:57:39.697Z`):**
+  - `native.internet-archive` — **healthy** (`4470 ms`, score `62.398`)
+  - `native.nasa-images` — **healthy** (`2230 ms`, score `63.606`)
+  - `native.vixsrc` — `degraded` (`upstream returned HTTP 403` from this IP/host)
+  - `native.rgshows` — `degraded` (`upstream returned invalid JSON` — HTML/challenge)
+  - `native.ms-dahmermovies` — `degraded` (`No playable stream passed range/playlist verification`)
+  - **Summary:** `2/5 healthy` (expected exit `1` when any provider is not healthy).
 
-## 2. Non-negotiable rules
+---
 
-1. **Do not continue from legacy source.** The four sibling legacy directories are research only and still contain embedded credentials in files/Git history. Never copy them, their `.git`, logs, ZIP or dist into this repo.
-2. **Never print, commit or document real secret values.** Use env vars only. Tests must use synthetic dummy values. Never create a secret-bearing backup branch on GitHub. Do not send legacy logs or credentials to any service.
-3. **Strict SFW.** Only provider-level allowlisted, manually reviewed SFW sources. Do not rely on upstream flags alone. No adult manifest fetching, no config switch to enable adult/torrent/live content. Quarantine any repo/brand identified as adult in `PROJECT_CONTEXT.md`.
-4. **Licensing.** GPL-3.0-or-later project. Only incorporate code from GPL-compatible sources (GPL-3.0-only code can be combined under GPLv3 terms with notices; MIT/Apache/ISC compatible). Do not copy unlicensed code (including Zenda-Cross vega-providers, ARC, SkyStream/Sora, Wiojelt etc.). Do not copy opaque/obfuscated bundles even if MIT. Unlicensed functionality needs a genuine clean-room implementation or explicit permission.
-5. **Runtime boundary chosen by user:** production-safe JavaScript only. Do not add compiled CloudStream `.cs3`/`.hki`, Aniyomi/Kotlin APKs, Android DEX or an Android emulator sidecar. Exclude those in the ledger.
-6. **No Node `vm`/`new Function`/`eval` for untrusted code.** Native reviewed TS runs in process. Third-party JS only in a verified QuickJS/WASM sandbox with explicit RPC shims, resource/time limits and no ambient Node globals. QuickJS is currently unverified; quarantine it until proven.
-7. **No hardcoded upstream API keys/cookies/tokens.** Providers needing credentials use `ctx.env`/operator env and return `[]` when absent. Never reuse leaked legacy keys. No CAPTCHA/DRM/paywall bypass.
-8. **No live Internet in default tests.** Mock transports/DNS or use local fixture servers; SSRF guard intentionally blocks localhost in production client so inject a fake. Earlier tests accidentally sent GETs to example.com—do not repeat.
-9. **Do not delete legacy dirs or force-push GitHub until release gates pass.** Cleanup and push are final, explicitly approved steps only after the new repo is verified.
-10. **Do not claim finished features that are not real.** Current repo has no production providers wired. Keep README/status/ledger truthful about integrated vs excluded vs degraded providers.
+## 2. Non-Negotiable Rules
 
-## 3. First 30 minutes: stabilize
+1. **Never print, commit, or document real secret values.** Use env vars only. Tests use synthetic dummy values.
+2. **Strict SFW allowlist (fail-closed).** Only explicitly imported, manually reviewed providers in `src/providers/registry.ts` can run. No dynamic filesystem scanning or remote executable downloads. `isSfwMetadata` fails closed on missing/empty/NSFW metadata; `isSfwResult` screens every returned title, filename, and URL. No user option disables safety. Exclude adult/NSFW/hentai/erotica, live TV/sports/M3U, and unmoderated torrent/debrid feeds.
+3. **License compatibility (`GPL-3.0-or-later`).** Only incorporate code from `GPL-3.0-or-later`, `GPL-3.0-only`, `MIT`, `Apache-2.0`, or `ISC` sources with preserved copyright notices in source and `THIRD_PARTY_NOTICES.md`. Do **not** copy unlicensed repos (e.g., Zenda-Cross `vega-providers`, ARC, Wiojelt, SkyStream, Sora) or opaque/obfuscated bundles (`_0x`, `var _s=[[...]]`).
+4. **JavaScript/TypeScript runtime boundary.** Do not add compiled CloudStream `.cs3`/`.hiki` or Aniyomi/Kotlin APKs, Android DEX, or emulator sidecars.
+5. **No Node `vm` / `new Function` / `eval`.** Native reviewed TS runs in-process. Untrusted third-party JS runs **only** inside `src/core/quickjs-sandbox.ts` via `src/providers/adapters/quickjs-adapter.ts` with explicit RPC shims through `SafeHttpClient`, heap/Wasm linear memory/stack/CPU/timer/fetch/byte/result limits, and zero ambient Node globals.
+6. **No hardcoded upstream API keys, cookies, or anti-bot bypasses.** Providers needing credentials read `ctx.env` and return `[]` when absent. No CAPTCHA/Turnstile/DRM/paywall bypass, no random IP spoofing headers, no `rejectUnauthorized: false`, no third-party decrypt APIs.
+7. **Do not re-introduce vulnerable `cheerio`.** `cheerio` was intentionally uninstalled (dropping 9 prod advisories to **0 vulnerabilities**). Prefer JSON APIs and bounded linear-time regexes; if HTML DOM parsing is ever strictly needed, evaluate a patched dependency first and verify `npm audit --omit=dev`.
+8. **Zero live Internet in default tests.** `npm test` must stay 100% deterministic with mocked `SafeHttpClient` / `globalThis.fetch`. Live probes belong strictly in `npm run health:live`.
+9. **Keep `README.md`, `THIRD_PARTY_NOTICES.md`, `config/provider-ledger.json`, and `docs/PROVIDER_COVERAGE.md` truthful.** Never claim "all providers" or fake live health. Always re-run `npm run ledger:generate` after editing `config/provider-ledger.json`.
+10. **Do not force-push or rewrite Git history without explicit user approval.** Normal commits/pushes to `origin main` are fine when asked.
+
+---
+
+## 3. Baseline Verification Commands
 
 Run from `C:\Users\jayar\Downloads\vega\vega-stremio-addon`:
 
 ```powershell
-npm install
-npm run typecheck
-npx tsc -p tsconfig.build.json --noEmit
-npx vitest run tests/app.test.ts
-npx vitest run tests/core/http.test.ts --reporter=verbose
-npm audit --omit=dev
+npm run ledger:generate   # validates config/provider-ledger.json -> docs/PROVIDER_COVERAGE.md
+npm run typecheck         # tsc --noEmit (src, tests, scripts, vitest.config.ts)
+npm run lint              # eslint . (enforces no-eval, no-new-func)
+npm test                  # vitest run (21 files, 509 tests, offline)
+npm run build             # tsc -p tsconfig.build.json && node scripts/copy-assets.mjs
+npm run providers:check   # validates all 5 registered providers
+npm audit --omit=dev      # 0 vulnerabilities
 ```
 
-Expected baseline on handoff:
+Opt-in / live / manual checks:
 
-- `tests/app.test.ts`: 9 passing.
-- `npm run typecheck`: fails **TS6059** because root tsconfig has `rootDir: "src"` and includes `tests/**/*.ts`/`scripts/**/*.ts`. Fix base tsconfig (remove rootDir or use dedicated `tsconfig.test.json`); production build config already excludes tests.
-- `tsc -p tsconfig.build.json --noEmit`: only `src/core/quickjs-sandbox.ts` errors:
-  - line ~1059 unused `fatalHostError`;
-  - line ~1256 `Buffer<ArrayBufferLike>` not assignable to `BodyInit`;
-  - line ~1418 `timerResult.error` possibly undefined.
-  Either repair carefully with sandbox tests or temporarily exclude/remove the partial file until ready. Do not register it before proof.
-- `tests/core/http.test.ts`: roughly 260 tests, 10 failed/9 expected-fail markers. Failures include permissive `isForbiddenAddress("1.2.3")`, credential error sanitization expectations, and redirect tests accidentally making real `example.com` requests because spy mocks did not intercept. Inspect the test and `http.ts`, fix product bugs and make tests deterministic with injected transport/global fetch mock. Remove scratch `tests/fixtures/core/_probe.ts`.
-- `npm audit --omit=dev`: 9 advisories (1 moderate, 8 high) from Cheerio 1.2.0 transitives (`domutils`, `parse5*`, `htmlparser2`). @fastify/static was upgraded to 11.0.0 resolving glob/minimatch prod issues. Do not run `npm audit fix --force` blindly (it suggests old Cheerio 0.22). Evaluate upstream overrides/new versions or a safer parser, add input/nesting limits, and rerun tests/build/audit.
-- Docker is not installed on handoff machine; do not claim container verified. Validate Dockerfile logically and via CI or a machine with Docker.
-
-Also inspect partial files listed below; they are untrusted until reviewed.
-
-## 4. Repository map / ownership
-
-All files are currently untracked. See `PROJECT_CONTEXT.md` §6 for functions per file. Summary:
-
-- `src/types.ts`, `src/config.ts`: core contracts/config.
-- `src/core/{http,text,quality,cache,tokens,rate-limit,metadata,health,runtime,media-proxy}.ts`: implemented foundation, tests incomplete; known bugs in context §7.3.
-- `src/addon/{manifest,formatter,subtitles}.ts`: Stremio output layer.
-- `src/app.ts`, `src/server.ts`: Fastify HTTP. App tests pass; server has not run with real registry.
-- `src/providers/registry.ts`: **placeholder returning `[]`**. All real providers must be explicitly imported/reviewed here; no dynamic filesystem/network code loading.
-- `src/providers/federation/*`, `config/federation.json`, `src/providers/native/f_official.ts`: partial federation agent output. Zero approved federation targets; NASA/IA providers untested/unwired. Review/typecheck/live-test.
-- `src/core/quickjs-sandbox.ts`: partial unverified QuickJS prototype; production build fails. No adapters/vendor/tests.
-- `src/web/public/{index,configure,status}.html` + 3 SVGs: incomplete UI. Agent explicitly reported missing `styles.css`, `app.js`, tests; HTML is not functional yet.
-- `tests/app.test.ts`: passing synthetic integration tests. `tests/core/http.test.ts` partial failing. Other promised core tests/fixtures absent except helpers/Cinemeta JSON.
-- Missing scripts referenced by package.json: `scripts/provider-check.ts`, `scripts/live-smoke.ts`, `scripts/generate-ledger.ts`.
-- Missing docs/config: README, provider ledger, THIRD_PARTY_NOTICES, CI workflows, coverage generator.
-- `dist/`: ignored stale build from before partial QuickJS; never treat as verified or commit.
-
-Do not let multiple agents edit the same files. Assign non-overlapping paths and reconcile via `tsc`/tests. Previous parallel agents failed when given too much context or cloning large repos; keep tasks narrow, avoid dumping big upstream files/logs.
-
-## 5. Architecture contracts you must preserve
-
-### 5.1 HTTP/API
-
-- `GET /manifest.json` and `GET /:config/manifest.json`: Stremio manifest v2.0.0 `org.vega.stremio.addon`, resources `stream`,`subtitles`, types `movie`,`series`, `tt` prefix, `configurable:true`.
-- `GET/POST /api/providers`, `/api/status`, `/api/config/default`, `POST /api/config` -> signed token/manifestUrl/stremioUrl/webUrl.
-- `GET /:config/stream/:type/:id.json` -> `{streams}`; IDs `tt1234567` movie or `tt1234567:S:E` series. Invalid/unknown/NSFW returns empty streams, not crash.
-- `GET /:config/subtitles/:type/:id.json` -> `{subtitles}`.
-- `POST /api/admin/health/run` requires `x-admin-token`. `/metrics` requires Bearer or x-admin-token; when no `ADMIN_TOKEN`, /metrics 404. `/healthz`,`/readyz`; ready requires at least one registered provider.
-- `/proxy/v1/:token/*`: only server-issued AES-GCM encrypted tokens, GET/HEAD, signed expiry; not open proxy.
-- Config tokens/history: HMAC-SHA256 domain-separated key, payload version 1. Fastify `routerOptions.maxParamLength=6000` is essential.
-- Static `/assets/*` from `src/web/public` dev or `dist/web/public` build via copy script.
-
-### 5.2 Provider extension recipe
-
-1. Verify upstream readable source, exact commit, license file. Pin commit/file hashes in provenance. Do not copy embedded secrets.
-2. Add native TS under `src/providers/native/<unique>.ts` (or sandbox adapter under `src/providers/adapters/` only after runtime proven).
-3. Implement `Provider`:
-
-```ts
-export const provider: Provider = {
-  descriptor: {
-    id: 'native.<site>', name: '<Display>', description: '...',
-    ecosystems: ['native'], languages: ['en'], regions: ['global'],
-    capabilities: ['movie','series'], mediaTypes: ['movie','series'],
-    provenance: { repository:'https://github.com/...', commit:'<full sha>', paths:['...'], license:'MIT', adapter:'native' },
-    sfw: { reviewed:true, approved:true, reviewedAt:'2026-12-25', notes:'manual review note' },
-    // requiresEnv?: ['TMDB_API_KEY']; privateOnly?: true; probeTitles?: [...]
-  },
-  async resolve(ctx) { /* use ctx.http, ctx.signal, ctx.metadata, ctx.env; return ProviderStream[] */ }
-};
+```powershell
+npm run health:live                          # live probe of all registered providers
+npm run health:live -- --provider=native.vixsrc
+npm run dev                                  # tsx watch src/server.ts
 ```
 
-4. Only `ctx.http` for network. Validate returned URLs via core functions; `ProviderStream` supports url, server, quality, transport, language/languages, headers, subtitles, sizeBytes, filename, confidence. No embed URLs unless truly direct playable. Handle abort and upstream errors gracefully; return `[]` for clean no-result, do not silently swallow security bugs.
-5. Native title-based helpers: use `titleSimilarity`, `extractYear`, `episodeScore`; don't take first arbitrary result. Prefer direct ID paths when available. Keep requests bounded/retries limited.
-6. Export `providers: Provider[]` from an index or named export; add to `src/providers/registry.ts` explicitly.
-7. Descriptor IDs unique, lowercase namespaced. Only approved truthful descriptors enter runtime. Add contract tests/fixtures. Live-test with explicit script/command (record date/region) and do not make CI depend on live sites. `f_official.ts` currently not integrated—review first.
-8. Update `config/provider-ledger.json` + generated docs. Statuses: `integrated-native`, `integrated-sandbox`, `integrated-federation`, `degraded-health`, explicit exclusion statuses from `src/types.ts`.
+Note: **Docker is not installed** on this Windows host; `Dockerfile` and `compose.yaml` are logically reviewed and validated by `.github/workflows/ci.yml` on GitHub Actions.
 
-### 5.3 Source priorities (full detail §5 of context)
+---
 
-- Highest eligible **native** port sources: MIT `webstreamr/webstreamr` (archived/deprecated public service but code usable; preserve MIT notices), upstream GPL3 `sagarchaulagai/multiscraper` (27 scrapers; remove hardcoded TMDB key), GPL3 readable Nuvio/Anchor modules. No WebStreamr/native scraper files exist yet.
-- Highest eligible **QuickJS** source: `falsisdev/anthology` HEAD `935d259c12fcaadf2e221e14b98b98173a9432c3`, LICENSE GPL-3.0-only, on-demand VOD modules only; exclude `Anthology Canlı TV` live and any credential accounts. Metadata conflict README/package MIT vs LICENSE GPLv3-only—treat LICENSE as authoritative, document. Then hihi GPL3 archived18, NiakVIO GPL3 40 (health unverified), aslam/michat GPL3 after sanitizing hardcoded keys.
-- Lower priority readable Apache/MIT JS: Miru16 MIT (separate QuickJS Extension class/FFI host), Swak15/Mallyd21 anime Apache2 (Mallyd two flagged adult), kashrtx JS rows only (288 Dart rows not feasible, flags unreliable).
-- Unlicensed/opaque/dead/sexually explicit sources are excluded. See exhaustive repo table; keep it updated in ledger.
-- Do not include NASA/IA blindly: validate public API, terms, matching and provenance. They are promising guaranteed SFW official/public-domain sources but untested.
-- Federation: public WebStreamr endpoint retired; SelfStream returns empty; MovieBox no public endpoint. `PINNED_FEDERATION_TARGETS=[]`. Sootio MIT native addon but torrent/debrid unmoderated => strict default exclusion. No approved public federation target currently.
+## 4. Repository Map (83 Tracked Files)
 
-### 5.4 SFW gate
+- **Entry & HTTP:** `src/server.ts`, `src/app.ts`, `src/config.ts`, `src/types.ts`
+- **Core (`src/core/`):**
+  - `http.ts` — `SafeHttpClient` (fail-closed `isForbiddenAddress`, raw-host/percent-decoded numeric hostname blocking, `safeLookup` DNS pinning, unified single-deadline redirects, cross-origin secret header stripping, `TimeoutError`/`AbortError` wrapping, lazy `streaming` dispatcher + `createStreamingClient()`)
+  - `media-proxy.ts` — AES-256-GCM token-gated `/proxy/v1/:token/*` using `runtime.proxyHttp` (`120s`), strips `content-encoding` / mismatched `content-length`, HLS rewriting preserving `data:`/`skd:`, clean `HEAD` support
+  - `runtime.ts` — `ProviderRuntime` (injected `env`, `isEligible()` vs `isAvailable()`, optional `requireHealthForDefault`, bounded 4-worker `runHealthChecks()`, `checkProvider()` resolves `tmdbId` via Cinemeta with fallback, abort-listener cleanup, dedicated `proxyHttp`)
+  - `health.ts` — `HealthRegistry` (EWMA latency, score, `lastCheckedAt` updated on success/empty, `markChecked()` never downgrades `disabled` → `degraded`/`unknown`, 10-min half-open cooldown, JSON persistence, `dispose()`)
+  - `metadata.ts` — `MetadataService` (Cinemeta lookup, cache key includes `season`/`episode`)
+  - `text.ts` — title similarity (token Dice + bigrams), year/episode scoring, `parseStremioId`, fail-closed `isSfwMetadata` (rejects empty titles), `ADULT_DOMAIN_PATTERN` anchored on `(?:^|[^a-z0-9-])`
+  - `quality.ts` — quality/transport detection, `cleanStreamUrl` delegating to `validateUrlSyntax`, dedupe, ranking, sorting
+  - `tokens.ts` — HMAC-SHA256 config tokens (`v1.*`), AES-256-GCM media tokens, `safeEqualText`
+  - `cache.ts` — `AsyncTtlCache` (LRU + TTL + in-flight coalescing)
+  - `rate-limit.ts` — `TokenBucketLimiter` (bounded, LRU refresh, opportunistic stale pruning)
+  - `quickjs-sandbox.ts` — `quickjs-emscripten@0.31.0` Wasm async sandbox (synchronous deferred-promise `fetch` RPC, `resolvePromise` disposal, Wasm linear memory guard, `okStatus` fix, secret redaction)
+- **Addon (`src/addon/`):** `manifest.ts` (`v2.0.0`), `formatter.ts`, `subtitles.ts` (embedded + OpenSubtitles REST v1 two-step `/subtitles` → `/download`, capped at 3, stops on `429`)
+- **Providers (`src/providers/`):**
+  - `registry.ts` — explicitly exports `[...officialProviders, ...webstreamrProviders, ...multiscraperProviders]` (**5 providers**)
+  - `native/f_official.ts` — `native.internet-archive`, `native.nasa-images` (`GPL-3.0-or-later`)
+  - `native/webstreamr.ts` — `native.vixsrc`, `native.rgshows` (`MIT`, `webstreamr/webstreamr` @ `720c9bb651a7a06a62f5f3636099b5cfb7506bcb`)
+  - `native/multiscraper.ts` — `native.ms-dahmermovies` (`GPL-3.0-only`, `sagarchaulagai/multiscraper` @ `85ca4b032492b721ca6f09c4d6fe18e457c7b976`)
+  - `adapters/quickjs-adapter.ts` — `createQuickJsProvider()` (SFW/SSRF/header/result-cap gated, sanitized `QuickJsAdapterError`, 0 untrusted bundles vendored yet)
+  - `federation/` — `curatedFederation.ts`, `index.ts` (SSRF-hardened via `validateUrlSyntax`; `PINNED_FEDERATION_TARGETS = []`, `config/federation.json` has `targets: []`)
+- **Web UI (`src/web/public/`):** `index.html`, `configure.html`, `status.html`, `styles.css`, `app.js` (CSP-compliant ES module, zero inline JS, zero external fonts/CDNs, safe DOM APIs), `logo.svg`, `favicon.svg`, `background.svg`
+- **Scripts (`scripts/`):** `copy-assets.mjs`, `generate-ledger.ts`, `provider-check.ts`, `live-smoke.ts`
+- **Config / Docs / Legal / CI / Ops:** `config/provider-ledger.json` (137 entries), `config/federation.json`, `docs/PROVIDER_COVERAGE.md`, `README.md`, `THIRD_PARTY_NOTICES.md`, `LICENSE`, `NOTICE`, `.github/workflows/ci.yml`, `Dockerfile`, `compose.yaml`, `render.yaml`, `.env.example`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts`, `eslint.config.js`
+- **Tests (`tests/`):** 21 test files, **509 tests** — `app.test.ts`, `web-ui.test.ts`, 13 files in `tests/core/`, 5 files in `tests/providers/`, 3 fixtures in `tests/fixtures/core/`
 
-- Runtime must never load adult manifests or unapproved descriptors.
-- Keep provider allowlist as primary control. Metadata gate `isSfwMetadata` fails closed if metadata missing/NSFW. Stream result `isSfwResult`.
-- Known unflagged adult brands listed in context must stay out even if upstream metadata lacks NSFW token.
-- No user option disables safety. Config can only choose among approved SFW providers.
+---
 
-## 6. Bugs/tasks to address before provider scale-out
+## 5. Architecture Contracts to Preserve
 
-Priority P0:
+- `GET /manifest.json` & `GET /:config/manifest.json` — Stremio manifest v2.0.0 (`org.vega.stremio.addon`, `stream` + `subtitles`, `movie` + `series`, `tt` prefix, `configurable: true`).
+- `GET /api/providers`, `GET /api/status`, `GET /api/config/default`, `POST /api/config` (signed `token`, `manifestUrl`, `stremioUrl`, `webUrl`).
+- `GET /stream/:type/:id.json` & `GET /:config/stream/:type/:id.json` — returns `{ streams }`; invalid/unknown/NSFW returns empty.
+- `GET /subtitles/:type/:id.json` & `GET /:config/subtitles/:type/:id.json` — returns `{ subtitles }`.
+- `GET/HEAD /proxy/v1/:token/*` — AES-256-GCM token-gated media/HLS proxy (never an open proxy).
+- `POST /api/admin/health/run` (`x-admin-token`); `GET /metrics` (Bearer or `x-admin-token`; `404` if `ADMIN_TOKEN` unset).
+- `GET /healthz` (`200`), `GET /readyz` (`200` with registered providers; `503` if empty).
+- `GET /`, `/configure`, `/status`, `/assets/*`, `/favicon.ico` (serves `favicon.svg`).
+- `routerOptions.maxParamLength = 6000` in Fastify is required for long signed config tokens.
+- CSP: `script-src 'self'` strictly preserved (`style-src 'self' 'unsafe-inline'` currently allows the 4 `--at` CSS custom properties in `configure.html`).
 
-- Fix tsconfig/typecheck; make QuickJS file compile or quarantine it.
-- Fix failing core tests deterministically and any real HTTP security bug they expose (`isForbiddenAddress` shorthand; credential redaction).
-- Confirm Fastify static v11 works with Fastify5 and existing app tests after public assets exist; add missing CSS/JS or rebuild UI.
-- Run real server smoke (temporary `.env` with dummy secret) and health/build endpoints with one synthetic approved provider or actual verified provider.
-- Fix runtime health/default-enabled semantics: currently all approved provider descriptors are default-enabled even if health unknown/failing, contrary to release policy. Add health/admission indicator and public UI truth.
-- Fix `checkProvider` marking disabled provider back to degraded; don't overwrite stronger disabled state.
-- Fix media proxy streaming timeout issue (SafeHttpClient uses provider timeout/bodyTimeout; proxy needs dedicated long-lived streaming client or proper timeout architecture), `content-encoding/length` handling, child HLS URL/header safety; write real HTTP fixture tests.
-- Resolve or mitigate Cheerio production advisories.
+---
 
-P1:
+## 6. How to Add More Providers (Next Expansion Recipe)
 
-- Add full core unit tests: text/quality/tokens/cache/rate-limit/health/runtime/formatter/media-proxy/subtitles.
-- `recordSuccess`/markChecked timestamps consistency; active health bounded concurrency; persistence setup.
-- Rate limiter periodic cleanup and reverse proxy deployment docs.
-- OpenSubtitles implementation likely wrong; either implement proper two-step API and test with mock, or leave disabled/optional and label untested.
-- Runtime `isAvailable` reads process.env rather than injected ctx.env; refactor descriptor env check to use config/env dependency for testability.
-- `resolveMedia` deep/fast/balanced semantics and fairness; ensure late ignored provider work actually aborts; hard deadline test.
-- URL safety extra edge cases and no external network in tests.
-- Complete scripts/ledger/README/licensing/CI/Docker validation.
+The **only** remaining eligible JS candidate pool in `config/provider-ledger.json` is the **8 JS repos** under `excluded-unverified` (details in `PROJECT_CONTEXT.md` §7):
+1. **Cleanest next picks (`GPL-3.0`):** `hihihihihiiray/nuvio-plugins` (archived, 18 readable plugins) and `Abinanthankv/NuvioRepo` (archived, 10 CJS bundles) — audit per plugin, skip anything needing `cheerio`, Node `fs`/`path`, or hardcoded keys, and port clean ones into `src/providers/native/` or run via `src/providers/adapters/quickjs-adapter.ts`.
+2. **Lower priority (`GPL-3.0`):** `phisher98/nuvio-providers` (stale Dec 2025, 25 plugins), `niakw/NiakVIO` (40 entries, README notes 0 verified end-to-end; check `Rarefilmm` SFW).
+3. **Require dedicated host adapters + manual SFW audit (`MIT` / `Apache-2.0`):** `miru-2-0/repo` (16 `bangumi` JS extensions), `Mallyd11/mangayomi-anime-extensions` (21 JS rows; strip 2 NSFW), `Swakshan/mangayomi-swak-extensions` (15 JS rows; unreliable NSFW flags), `kashrtx/yomi-extensions` (mixed Dart/JS; Dart out of scope).
 
-## 7. Coverage ledger requirement
+For every new provider:
+1. Verify license, commit SHA, readable source, strict SFW, no hardcoded secrets/cookies, no `cheerio`, no IP spoofing.
+2. Implement in `src/providers/native/<group>.ts` (or use `createQuickJsProvider()` in `src/providers/adapters/`).
+3. Add deterministic mock tests under `tests/providers/`.
+4. Export and explicitly wire into `src/providers/registry.ts`.
+5. Update `config/provider-ledger.json` and `THIRD_PARTY_NOTICES.md`, then run the full §3 verification suite (`ledger:generate`, `typecheck`, `lint`, `test`, `build`, `providers:check`, `audit --omit=dev`).
+6. Optionally run `npm run health:live -- --provider=<id>` from the target deployment region.
 
-Create machine-readable `config/provider-ledger.json` with every named repository from `PROJECT_CONTEXT.md` §5 (plus any discovered later), using `CoverageEntry` types. Each entry: repository URL/name, ecosystem, license, status, reason, checkedAt, sourcePins, providerIds for integrated rows. Generate human-readable coverage docs via `scripts/generate-ledger.ts`. Do not leave pending eligible rows at release: each is integrated+tested or has explicit factual exclusion reason. Never inflate count with hubs/directories/duplicates/dead/mixed adult sources.
+---
 
-## 8. Verification and release gates
+## 7. Hosting & Deployment Facts
 
-Before calling it finished:
-
-- `npm run typecheck`, `npm run lint`, all `npm test` green without live Internet.
-- `npm run build`; start compiled `dist/server.js`; real HTTP smoke manifest/config/stream/subtitles/proxy/status/health; UI Playwright/manual desktop/mobile.
-- Provider contract tests per integrated provider; real live tested titles recorded outside default CI. Only health-verified providers claimed default-enabled. Many upstreams break/region-block; mark degraded/disabled automatically honestly.
-- Malicious QuickJS escape tests if sandbox used; no Node vm fallback. SSRF/redirect/token tamper/expiry/proxy header leak tests. Validate SFW fixtures and allowlist.
-- `npm audit --omit=dev` addressed/documented; secret scan; no secrets/logs/debug keystore/old code; SBOM/THIRD_PARTY_NOTICES accurate.
-- Docker build/run verified if Docker available (not on handoff host), non-root/read-only/healthcheck works. Render blueprint syntax reviewed; no actual hosting without credentials.
-- README truthful with local install, config, environment, deployment, supported providers, excluded categories, limitations.
-
-## 9. Git publish and final cleanup (only after gates)
-
-- Confirm `gh auth status` account `rohan-js`; target remote `https://github.com/rohan-js/vega-stremio-addon.git`; old remote must not be treated as new base.
-- Current new local repo no commits. Inspect/stage intentionally, run secret scan; make clean initial commit. Do not include `node_modules`, `dist`, `coverage`, `.env`, data, logs, scratch `_probe.ts`.
-- Old target remote main history is legacy app with credential-bearing history. Plan approved clean orphan history + force-with-lease, but because force-push destructive: verify clean target/tag and no other user's unique commits lost; old `rohan-js` commit is legacy prototype, qweadsf unique commit is only vercel config. Preserve nothing secret on remote. Push new main, verify remote tree/CI. Remove old remote branches/tags carrying secrets; request GitHub cached-object purge if needed. Never push a secret backup branch.
-- Only after new GitHub main verified, delete exactly these local legacy dirs after resolving paths:
-  - `C:\Users\jayar\Downloads\vega\vega-app`
-  - `C:\Users\jayar\Downloads\vega\vega stremio`
-  - `C:\Users\jayar\Downloads\vega\vega stremio addon`
-  - `C:\Users\jayar\Downloads\vega\vega stremio codex`
-- Result workspace only `C:\Users\jayar\Downloads\vega\vega-stremio-addon`, matching GitHub main. Keep `PROJECT_CONTEXT.md` and this `AGENTS.md` updated in final repo if useful.
-
-## 10. If moving elsewhere
-
-Copy the **entire new `vega-stremio-addon` directory** (includes untracked docs/source; `node_modules` can be reinstalled). Do not copy only Git-tracked files—there are no commits. Do not copy legacy dirs for implementation. Run `npm install` and start from Phase 0 above. `PROJECT_CONTEXT.md` + this file are the full portable handoff.
+- **Cannot run directly on Cloudflare Workers Free** (uses `node:dns` `safeLookup`, `120s` streaming proxy, in-memory state/timers, local JSON health file, and Workers Free has a `10 ms` CPU limit).
+- **Recommended free setup:** Deploy the existing `Dockerfile` / `compose.yaml` / `render.yaml` on a free host (local PC / Oracle Always Free VPS / Render free web service) and put **Cloudflare Free Tunnel (`cloudflared`)** or Cloudflare DNS/Proxy in front with `TRUST_PROXY=true` and `PUBLIC_URL=https://your-domain`.
+- `.github/workflows/ci.yml` uses standard tags (`actions/checkout@v4`, `actions/setup-node@v4`); pinning to full commit SHAs is optional hardening before public production use.
